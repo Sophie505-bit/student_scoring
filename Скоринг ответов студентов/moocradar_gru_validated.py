@@ -14,13 +14,14 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
+from ednet_protocol import crossfit_question_difficulty
 
 
 OUTER_SEEDS = (42, 43, 44, 45, 46)
 VARIANTS = ("same", "all")
 LEARNING_RATES = (0.001, 0.003)
 FINAL_STARTS = (0, 1, 2)
-MAX_VALIDATION_EPOCHS = 12
+MAX_VALIDATION_EPOCHS = 30
 HIDDEN = 32
 BATCH = 1024
 WEIGHT_DECAY = 0.0001
@@ -73,18 +74,10 @@ def split_inner(data, outer_seed):
 
 
 def task_prior_from_inner(data, inner_train, alpha=20.0):
-    """For training rows use leave-one-out; validation labels never enter prior."""
-    target = data["target"].astype(np.float64)
-    _, problem_index = np.unique(data["problem_id"], return_inverse=True)
-    counts = np.bincount(problem_index[inner_train], minlength=problem_index.max() + 1)
-    sums = np.bincount(problem_index[inner_train], weights=target[inner_train],
-                       minlength=problem_index.max() + 1)
-    own = inner_train.astype(np.float64)
-    total = int(inner_train.sum())
-    correct = float(target[inner_train].sum())
-    assert total > 1
-    background = np.where(inner_train, (correct - target) / (total - 1), correct / total)
-    return (sums[problem_index] - own * target + alpha * background) / (counts[problem_index] - own + alpha)
+    return crossfit_question_difficulty({"target": data["target"],
+                                         "user": data["user_id"],
+                                         "question": data["problem_id"]},
+                                        inner_train, smoothing=alpha)
 
 
 def validation_base(data, seed, variant, inner_train):
@@ -150,8 +143,8 @@ def run(input_path, baseline_path, output_dir):
     input_path, baseline_path, output_dir = Path(input_path), Path(baseline_path), Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     data = np.load(input_path, allow_pickle=False)
-    assert len(data["target"]) == 17656
-    assert hashlib.sha256(input_path.read_bytes()).hexdigest().upper() == "9FA193F92A24665EC19AA57B9FDE18BE546426043153ABEC7B4FB54F15EA3138"
+    if not len(data["target"]) or not all(f"train_{seed}" in data for seed in OUTER_SEEDS):
+        raise ValueError("missing targets or student split fields")
     if not torch.cuda.is_available():
         torch.set_num_threads(2)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -224,7 +217,7 @@ def run(input_path, baseline_path, output_dir):
                 "outer_seeds": OUTER_SEEDS, "variants": VARIANTS, "learning_rates": LEARNING_RATES,
                 "final_starts": FINAL_STARTS, "max_validation_epochs": MAX_VALIDATION_EPOCHS,
                 "hidden": HIDDEN, "batch": BATCH, "weight_decay": WEIGHT_DECAY, "device": str(device),
-                "selection": "Within each outer training set, 20% of users are held out for validation. Task prior is recomputed from inner training users and is leave-one-out on inner training rows. Select learning rate and epoch on validation logloss. Retrain on all outer training users with three new initializations. Average their probabilities; evaluate once on unchanged outer test users.",
+                "selection": "Within each outer training set, 20% of users are held out for validation. Task prior is recomputed from inner training users with five-fold student-grouped crossfit. Select learning rate and epoch on validation logloss. Retrain on all outer training users with three new initializations. Average their probabilities; evaluate once on unchanged outer test users.",
                 "caveat": "This is a small prespecified search over learning rate and epoch only. Seeds' test users overlap. Course-only response events do not test event-type heterogeneity."}
     (output_dir / "protocol.json").write_text(json.dumps(protocol, ensure_ascii=False, indent=2), encoding="utf-8")
     archive_path = output_dir / "moocradar_gru_validated_results.zip"

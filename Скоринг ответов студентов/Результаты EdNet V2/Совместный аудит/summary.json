@@ -1,0 +1,12 @@
+{
+  "macro_split_logloss": {
+    "logistic_base": 0.6153850528793244,
+    "logistic_event_aggregates": 0.6164116165521905,
+    "submit_only": 0.6318589823257335,
+    "heterogeneous": 0.6420014080950528,
+    "heterogeneous_no_item": 0.6370405808642995,
+    "gru": 0.6147502269454101,
+    "perseus_bert": 0.6144441565337749
+  },
+  "caution": "Student splits overlap; means over splits are descriptive. All intervals are within-split student-cluster bootstraps."
+}

@@ -1,0 +1,28 @@
+{
+  "ednet_regions": {
+    "filename": "ednet_regions.zip",
+    "sha256": "df18e59d6044c69ee75617c46a17aaaf9c789427a5535b7f373d12500755c858",
+    "bytes": 3367460,
+    "user_logs": 900,
+    "metadata_files": [
+      "questions.csv"
+    ],
+    "questions_sha256": "137d2936b746c98e1586ef134bf9f9bc4b5a878c96b88e630b2241fe9f15d3cd",
+    "user_filename_list_sha256": "b8447c8b01e32f2be3cf6d8373bfda0fa615eb71e355ce7f6ccffb5aa80c7ca7"
+  },
+  "ednet_extended": {
+    "filename": "ednet_extended.zip",
+    "sha256": "f7177e6067eb271f3af33d56e178217f22d57c8bd39abd5fe5cb7d1d4476eb34",
+    "bytes": 2162473,
+    "user_logs": 636,
+    "metadata_files": [
+      "questions.csv"
+    ],
+    "questions_sha256": "137d2936b746c98e1586ef134bf9f9bc4b5a878c96b88e630b2241fe9f15d3cd",
+    "user_filename_list_sha256": "5c85d7f833ebdab2bb92d0b98c10f400cf7a4687b0e52bad74e0909b44a5a1ea"
+  },
+  "user_overlap": 300,
+  "regions_only": 600,
+  "extended_only": 336,
+  "interpretation": "These are distinct selected cohorts, not nested archives."
+}

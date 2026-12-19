@@ -147,27 +147,13 @@ def user_split(rows, seed=SEED):
 
 
 def task_prior(rows, train, alpha=20.0):
+    from ednet_protocol import crossfit_question_difficulty
+
     labels = np.array([r["target"] for r in rows], dtype=float)
-    global_rate = float(labels[train].mean())
-    total_train = int(train.sum())
-    total_correct = float(labels[train].sum())
-    sums = Counter()
-    counts = Counter()
-    for row, is_train in zip(rows, train):
-        if is_train:
-            pid = row["problem_id"]
-            sums[pid] += row["target"]
-            counts[pid] += 1
-    prior = np.empty(len(rows))
-    for i, row in enumerate(rows):
-        pid = row["problem_id"]
-        # Leave-one-out on training rows avoids using the row's own label.
-        n = counts[pid] - int(train[i])
-        s = sums[pid] - (row["target"] if train[i] else 0)
-        background_rate = ((total_correct - row["target"]) / (total_train - 1)
-                           if train[i] else global_rate)
-        prior[i] = (s + alpha * background_rate) / (n + alpha)
-    return prior, global_rate
+    data = {"target": labels,
+            "user": np.array([r["user_id"] for r in rows]),
+            "question": np.array([r["problem_id"] for r in rows])}
+    return crossfit_question_difficulty(data, train, smoothing=alpha), float(labels[train].mean())
 
 
 def make_matrix(rows, train, prior, variant):

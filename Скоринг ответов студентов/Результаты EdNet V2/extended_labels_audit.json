@@ -1,0 +1,12 @@
+{
+  "first_visit_submitted_bundles": 26936,
+  "first_visit_valid_question_labels": 27830,
+  "first_visit_invalid_final_choices": 0,
+  "eligible_question_labels": 21481,
+  "eligible_multiple_respond_labels": 3781,
+  "eligible_tied_final_choices": 0,
+  "eligible_respond_tied_with_submit": 2,
+  "eligible_enter_tied_with_submit": 0,
+  "user_logs": 636,
+  "interpretation": "The final valid respond before the first bundle submit is used as the label. Multiple respond records are not dropped; timestamp ties may obscure true within-tie order."
+}

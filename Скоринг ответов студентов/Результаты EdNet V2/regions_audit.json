@@ -1,0 +1,37 @@
+{
+  "excluded_under_20_prior_answers": 9299,
+  "first_bundle_question_targets": 44502,
+  "users_scanned": 900,
+  "eligible_targets": 35203,
+  "eligible_users": 214,
+  "mixed_feature_dimension": 39,
+  "item_vocab_size": 23787,
+  "window": 20,
+  "rule": "target at first bundle enter; only events with timestamp < enter; >=20 prior graded answers",
+  "actions": {
+    "enter": 90423,
+    "erase_choice": 14847,
+    "undo_erase_choice": 756,
+    "respond": 69639,
+    "submit": 45139,
+    "play_audio": 42387,
+    "pause_audio": 43023,
+    "quit": 45284,
+    "play_video": 7570,
+    "pause_video": 7469,
+    "pay": 88,
+    "enroll_coupon": 1,
+    "refund": 1
+  },
+  "sources": {
+    "diagnosis": 24105,
+    "sprint": 261482,
+    "archive": 12358,
+    "adaptive_offer": 25222,
+    "review": 700,
+    "my_note": 32361,
+    "": 90,
+    "review_quiz": 7645,
+    "tutor": 2664
+  }
+}

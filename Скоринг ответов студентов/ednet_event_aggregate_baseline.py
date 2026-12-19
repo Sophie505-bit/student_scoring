@@ -51,11 +51,14 @@ def run(input_path, output_root):
         train = ~np.isin(data["user"], list(test_users))
         test = ~train
         base = base_features(data, train)
-        mixed = data["mixed"].mean(1)
-        x = np.column_stack((base, mixed))
+        # Mask padded positions. Sum records event volume; mean records type mix.
+        length = data["mixed_len"].astype(np.float32)
+        mixed_sum = data["mixed"].sum(1)
+        mixed_mean = mixed_sum / np.maximum(length[:, None], 1)
+        x = np.column_stack((base, np.log1p(length), mixed_sum, mixed_mean))
         p = fit_predict(x, data["target"], train, test)
         y = data["target"][test]
-        scores.append({"seed": seed, "model": "logistic_event_counts", "test_targets": len(y),
+        scores.append({"seed": seed, "model": "logistic_event_aggregates", "test_targets": len(y),
                        "logloss": logloss(y, p), "brier": brier(y, p), "auc": auc(y, p)})
         for idx, prob in zip(np.flatnonzero(test), p):
             records.append({"seed": seed, "index": int(idx), "user_id": str(data["user"][idx]),

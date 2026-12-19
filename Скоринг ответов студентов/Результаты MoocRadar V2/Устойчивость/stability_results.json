@@ -1,0 +1,60 @@
+{
+  "selection": {
+    "first_attempt_targets": 896879,
+    "excluded_short_history": 215842,
+    "excluded_no_other_course_before_target": 663381,
+    "excluded_invalid_or_repeat_target": 2054,
+    "selected_targets": 17656,
+    "selected_users": 326
+  },
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "models": {
+    "summary": "smoothed task prior + course + historical aggregates",
+    "ordered": "same inputs plus labels, elapsed time, course match and padding mask for last 20 events, newest first; logistic readout, not GRU"
+  },
+  "paired_logloss_differences": [
+    {
+      "seed": 42,
+      "summary_all_minus_same": -0.0065535903516551475,
+      "ordered_all_minus_same": -0.00099629186202016,
+      "ordered_all_minus_summary_all": -0.002492065359005591
+    },
+    {
+      "seed": 43,
+      "summary_all_minus_same": -0.0020665178733027534,
+      "ordered_all_minus_same": 0.0029032456887678193,
+      "ordered_all_minus_summary_all": 0.001425171633841149
+    },
+    {
+      "seed": 44,
+      "summary_all_minus_same": -0.0013030921972838616,
+      "ordered_all_minus_same": 0.00038496786405411987,
+      "ordered_all_minus_summary_all": 0.00039602902697105646
+    },
+    {
+      "seed": 45,
+      "summary_all_minus_same": -0.006030314371985868,
+      "ordered_all_minus_same": 0.0008795934188083887,
+      "ordered_all_minus_summary_all": -0.0016227482981553965
+    },
+    {
+      "seed": 46,
+      "summary_all_minus_same": -0.005163369095886494,
+      "ordered_all_minus_same": -0.003076578956626108,
+      "ordered_all_minus_summary_all": -0.0010190389185569804
+    }
+  ],
+  "mean_paired_differences": {
+    "summary_all_minus_same": -0.004223376778022825,
+    "ordered_all_minus_same": 1.8987230596811956e-05,
+    "ordered_all_minus_summary_all": -0.0006625303829811524
+  },
+  "test_targets_total_over_splits": 22442,
+  "caution": "Overlapping user partitions across seeds; means are descriptive, not independent-sample confidence intervals. Ordered model is an order-aware baseline, not a recurrent neural network."
+}

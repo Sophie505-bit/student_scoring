@@ -1,0 +1,30 @@
+{
+  "input_sha256": "E9084859D4123606891A9DCBFCE7E8F45A4D0E423F58B67EA07D27D7BD22CE54",
+  "outer_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "same",
+    "all"
+  ],
+  "learning_rates": [
+    0.001,
+    0.003
+  ],
+  "final_starts": [
+    0,
+    1,
+    2
+  ],
+  "max_validation_epochs": 30,
+  "hidden": 32,
+  "batch": 1024,
+  "weight_decay": 0.0001,
+  "device": "cpu",
+  "selection": "Within each outer training set, 20% of users are held out for validation. Task prior is recomputed from inner training users with five-fold student-grouped crossfit. Select learning rate and epoch on validation logloss. Retrain on all outer training users with three new initializations. Average their probabilities; evaluate once on unchanged outer test users.",
+  "caveat": "This is a small prespecified search over learning rate and epoch only. Seeds' test users overlap. Course-only response events do not test event-type heterogeneity."
+}

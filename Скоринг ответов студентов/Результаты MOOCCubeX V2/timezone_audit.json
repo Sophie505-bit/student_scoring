@@ -1,0 +1,10 @@
+{
+  "target_rows": 287353,
+  "matched_raw_pairs": 287353,
+  "missing_pairs": 0,
+  "duplicate_raw_pairs": 0,
+  "wrong_label": 0,
+  "attempts_not_one": 0,
+  "wrong_utc_microseconds_assuming_Asia_Shanghai": 0,
+  "rule": "Treat raw naive submit_time as Asia/Shanghai and compare with UTC Unix microseconds."
+}

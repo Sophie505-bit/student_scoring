@@ -12,9 +12,10 @@ from pathlib import Path
 import numpy as np
 import torch
 from torch import nn
+from ednet_protocol import auc_midrank, crossfit_question_difficulty
 
 
-MAX_EPOCH = 10
+MAX_EPOCH = 30
 BATCH = 512
 HIDDEN = 20
 STARTS = (0, 1)
@@ -31,24 +32,11 @@ def brier(y, p):
 
 
 def auc(y, p):
-    y = np.asarray(y)
-    n1, n0 = int(y.sum()), len(y) - int(y.sum())
-    if not n1 or not n0:
-        return None
-    order = np.argsort(p)
-    ranks = np.empty(len(y), np.float64)
-    ranks[order] = np.arange(1, len(y) + 1)
-    return float((ranks[y == 1].sum() - n1 * (n1 + 1) / 2) / (n1 * n0))
+    return auc_midrank(y, p)
 
 
 def base_features(data, train):
-    y = data["target"].astype(np.float32)
-    _, q = np.unique(data["question"], return_inverse=True)
-    n = np.bincount(q[train], minlength=q.max() + 1)
-    s = np.bincount(q[train], weights=y[train], minlength=q.max() + 1)
-    global_sum, global_n = float(y[train].sum()), int(train.sum())
-    own = train.astype(np.float32)
-    prior = (s[q] - own * y + 20 * (global_sum - own * y) / (global_n - own)) / (n[q] - own + 20)
+    prior = crossfit_question_difficulty(data, train)
     count = data["prior_answers"].astype(np.float32)
     correct = data["prior_right"].astype(np.float32)
     part = data["part"].astype(int)
@@ -86,7 +74,10 @@ def train_predict(data, base, train, evaluate, mode, epochs, init, curves=False)
         known[np.unique(item[train])] = True
         item[~known[item]] = 0  # test-only item IDs have no learned embedding
     mi = torch.from_numpy(item)
-    ml = torch.from_numpy(data["mixed_len"].astype(np.int64))
+    # The answer-only control must not receive the count of other events.
+    mixed_length = (data["mixed_len"] if mode != "submit_only"
+                    else np.ones_like(data["mixed_len"]))
+    ml = torch.from_numpy(mixed_length.astype(np.int64))
     b = torch.from_numpy(base)
     model = TwoStream(b.shape[1], m.shape[2], int(data["mixed_item"].max()))
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.003, weight_decay=0.0001)
@@ -195,7 +186,8 @@ def run(input_path, output_dir):
         "inner_train_targets": int(inner.sum()), "validation_targets": int(val.sum()),
         "outer_train_targets": int(outer.sum()), "test_targets": int(test.sum()),
         "max_epoch": MAX_EPOCH, "batch": BATCH, "hidden": HIDDEN,
-        "starts": STARTS, "target": "first response to question at first bundle entry",
+        "starts": STARTS,
+        "target": "last recorded choice before submit in the student's first visit to the bundle",
         "timing": "strictly earlier than bundle entry"}, indent=2), encoding="utf-8")
     print("logistic", metrics[-1]["logloss"])
 

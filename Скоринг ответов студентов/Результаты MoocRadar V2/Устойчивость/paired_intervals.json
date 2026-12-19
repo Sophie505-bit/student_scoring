@@ -1,0 +1,105 @@
+{
+  "comparisons": [
+    {
+      "seed": 42,
+      "left": "summary_all",
+      "right": "summary_same",
+      "targets": 4929,
+      "students": 82,
+      "delta_logloss": -0.006553590351655214,
+      "bootstrap_low": -0.014763777053312947,
+      "bootstrap_high": 0.0006020861291930838
+    },
+    {
+      "seed": 42,
+      "left": "ordered_all",
+      "right": "ordered_same",
+      "targets": 4929,
+      "students": 82,
+      "delta_logloss": -0.0009962918620202421,
+      "bootstrap_low": -0.004144573210585961,
+      "bootstrap_high": 0.002823728562322767
+    },
+    {
+      "seed": 43,
+      "left": "summary_all",
+      "right": "summary_same",
+      "targets": 3955,
+      "students": 82,
+      "delta_logloss": -0.002066517873302721,
+      "bootstrap_low": -0.005024530050050467,
+      "bootstrap_high": 0.001299032302960485
+    },
+    {
+      "seed": 43,
+      "left": "ordered_all",
+      "right": "ordered_same",
+      "targets": 3955,
+      "students": 82,
+      "delta_logloss": 0.002903245688767815,
+      "bootstrap_low": -0.0007199685718690727,
+      "bootstrap_high": 0.0067531174673578585
+    },
+    {
+      "seed": 44,
+      "left": "summary_all",
+      "right": "summary_same",
+      "targets": 4162,
+      "students": 82,
+      "delta_logloss": -0.0013030921972838581,
+      "bootstrap_low": -0.0033898675773914163,
+      "bootstrap_high": 0.0008909837858903317
+    },
+    {
+      "seed": 44,
+      "left": "ordered_all",
+      "right": "ordered_same",
+      "targets": 4162,
+      "students": 82,
+      "delta_logloss": 0.0003849678640540289,
+      "bootstrap_low": -0.002952873173534713,
+      "bootstrap_high": 0.0038163900646984083
+    },
+    {
+      "seed": 45,
+      "left": "summary_all",
+      "right": "summary_same",
+      "targets": 4853,
+      "students": 82,
+      "delta_logloss": -0.006030314371985828,
+      "bootstrap_low": -0.01693403904076388,
+      "bootstrap_high": 0.0024149915513960924
+    },
+    {
+      "seed": 45,
+      "left": "ordered_all",
+      "right": "ordered_same",
+      "targets": 4853,
+      "students": 82,
+      "delta_logloss": 0.0008795934188084397,
+      "bootstrap_low": -0.003068399478219232,
+      "bootstrap_high": 0.005268119293679829
+    },
+    {
+      "seed": 46,
+      "left": "summary_all",
+      "right": "summary_same",
+      "targets": 4543,
+      "students": 82,
+      "delta_logloss": -0.005163369095886434,
+      "bootstrap_low": -0.012590951286304636,
+      "bootstrap_high": 0.0005918337463268544
+    },
+    {
+      "seed": 46,
+      "left": "ordered_all",
+      "right": "ordered_same",
+      "targets": 4543,
+      "students": 82,
+      "delta_logloss": -0.0030765789566260518,
+      "bootstrap_low": -0.005624117796726203,
+      "bootstrap_high": -0.00020541363815830817
+    }
+  ],
+  "caution": "The five student splits overlap; their intervals are not independent replications."
+}

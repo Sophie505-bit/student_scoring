@@ -1,0 +1,18 @@
+{
+  "datasets": [
+    "ASSISTments",
+    "EdNet_regions",
+    "MOOCCubeX"
+  ],
+  "models": [
+    "global",
+    "item",
+    "logistic",
+    "histogram",
+    "gaussian_nb"
+  ],
+  "outer_split": "3 disjoint student folds within each dataset",
+  "item_difficulty_fit": "5-fold crossfit by student on outer train; full outer train for test",
+  "ednet_source": "Результаты EdNet V2/regions_inputs.npz",
+  "old_ednet_rows_discarded": true
+}

@@ -25,7 +25,8 @@ def sequence_array(rows, variant):
 
 def run(problem_path, sequence_path, output_path):
     rows, _, selection = build_targets(problem_path, sequence_path)
-    assert selection["selected_targets"] == 17656
+    if not selection["selected_targets"]:
+        raise ValueError("no eligible targets after selection")
     target = np.asarray([r["target"] for r in rows], dtype=np.float32)
     payload = {"target": target,
                "user_id": np.asarray([r["user_id"] for r in rows]),

@@ -151,7 +151,7 @@ def prepare(source, output, audit_path):
                         prior_right=np.asarray(right))
     audit = {**audit, "eligible_targets": n, "eligible_users": len(set(user)),
              "mixed_feature_dimension": dim, "item_vocab_size": len(item_vocab), "window": WINDOW,
-             "rule": "target at first bundle enter; only events with timestamp < enter; >=20 prior graded answers"}
+             "rule": "target at first bundle enter; label from last recorded respond choice before submit in log order; only history events with timestamp < enter; >=20 prior graded answers"}
     Path(audit_path).write_text(json.dumps({**audit, "actions": action_count,
                                             "sources": source_count}, ensure_ascii=False,
                                            indent=2), encoding="utf-8")

@@ -1,0 +1,47 @@
+{
+  "all": {
+    "targets": 55250,
+    "students": 439,
+    "answers_logloss": 0.3308869741199336,
+    "video_logloss": 0.3310603334559047,
+    "video_minus_answers": 0.00017335933597099654,
+    "student_bootstrap_95": [
+      -0.003000753958473232,
+      0.004580856513139354
+    ]
+  },
+  "both20": {
+    "targets": 8765,
+    "students": 65,
+    "answers_logloss": 0.22406113823947846,
+    "video_logloss": 0.23151493942770515,
+    "video_minus_answers": 0.007453801188226698,
+    "student_bootstrap_95": [
+      -0.009789416792810798,
+      0.033062144449474126
+    ]
+  },
+  "prior_video": {
+    "targets": 9209,
+    "students": 66,
+    "answers_logloss": 0.2284229008853652,
+    "video_logloss": 0.2351145512997022,
+    "video_minus_answers": 0.006691650414336971,
+    "student_bootstrap_95": [
+      -0.010039182872278014,
+      0.032288133068626455
+    ]
+  },
+  "no_prior_video": {
+    "targets": 46041,
+    "students": 394,
+    "answers_logloss": 0.3513815691638541,
+    "video_logloss": 0.3502511570235176,
+    "video_minus_answers": -0.0011304121403364743,
+    "student_bootstrap_95": [
+      -0.002668291908715386,
+      0.00020897374318523391
+    ]
+  },
+  "scope": "Paired baseline predictions on the same target attempts; subgroup membership is descriptive, not a causal intervention."
+}

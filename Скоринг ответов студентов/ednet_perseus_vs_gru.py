@@ -118,7 +118,10 @@ def run(input_path, output_dir):
     val = np.isin(data["user"], list(val_users))
     inner = ~(test | val)
     outer = ~test
-    assert (int(test.sum()), int(val.sum())) == (7111, 6997)
+    if not (inner.any() and val.any() and test.any()):
+        raise ValueError("student split produced an empty partition")
+    if len(set(data["user"][test]) & set(data["user"][outer])):
+        raise ValueError("a test student also appears in training")
     base_inner = base_features(data, inner)
     base_outer = base_features(data, outer)
     validation, metrics, predictions = [], [], []

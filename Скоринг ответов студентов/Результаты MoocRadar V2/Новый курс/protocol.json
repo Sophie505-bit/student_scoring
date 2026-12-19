@@ -1,0 +1,22 @@
+{
+  "problem_sha256": "df343915a7021169d462871eea514b504b247f6145065971fa0f4dbb295dccd1",
+  "sequence_sha256": "b3c9dadda6a60fb720ef48ca2e639cae9c33a47708c31b0c1f54361b6c0e31a4",
+  "selection": {
+    "first_attempt_targets": 896879,
+    "excluded_short_history": 215842,
+    "excluded_no_other_course_before_target": 663381,
+    "excluded_invalid_or_repeat_target": 2054,
+    "selected_targets": 17656,
+    "selected_users": 326
+  },
+  "held_out_courses": [
+    "C_697821",
+    "C_746997",
+    "C_770738"
+  ],
+  "minimum_course_targets": 500,
+  "split": "all selected targets in held-out course are test; other courses are train",
+  "student_overlap": "allowed across courses; earlier observed answers may appear in test history",
+  "task_prior": "five-fold student-grouped crossfit in train; train-only full fit in test",
+  "uncertainty": "student-cluster bootstrap within each held-out course"
+}

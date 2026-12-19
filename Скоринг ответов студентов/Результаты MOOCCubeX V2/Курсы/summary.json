@@ -1,0 +1,40 @@
+{
+  "targets": 287353,
+  "courses": 12,
+  "meaning": "Macro metrics are unweighted averages across courses with a defined AUC; pooled AUC mixes courses.",
+  "models": {
+    "answers": {
+      "pooled": {
+        "logloss": 0.3893937034660722,
+        "brier": 0.11096504283559483,
+        "auc": 0.41848903149724703
+      },
+      "macro_logloss": 0.46776755551033755,
+      "macro_brier": 0.1386832445415851,
+      "macro_auc": 0.5483670646925666,
+      "courses_with_defined_auc": 12
+    },
+    "video": {
+      "pooled": {
+        "logloss": 0.3885178913234827,
+        "brier": 0.11071905953627016,
+        "auc": 0.4397734292589752
+      },
+      "macro_logloss": 0.4675708640278202,
+      "macro_brier": 0.13849026350841312,
+      "macro_auc": 0.551677558589604,
+      "courses_with_defined_auc": 12
+    },
+    "perseus": {
+      "pooled": {
+        "logloss": 0.3820945951396749,
+        "brier": 0.11017910179704285,
+        "auc": 0.49193520691829623
+      },
+      "macro_logloss": 0.4420475632924106,
+      "macro_brier": 0.13402656340158106,
+      "macro_auc": 0.5739630698062231,
+      "courses_with_defined_auc": 12
+    }
+  }
+}

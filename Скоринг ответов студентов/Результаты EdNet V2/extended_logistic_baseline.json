@@ -1,0 +1,13 @@
+{
+  "input": "\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b EdNet V2/extended_unified.npz",
+  "seed": 42,
+  "targets": 21481,
+  "eligible_students": 145,
+  "test_targets": 3922,
+  "test_students": 29,
+  "model": "logistic_base",
+  "target_encoding": "five-fold by student in fit; full fit for test",
+  "logloss": 0.6107280710104603,
+  "brier": 0.21127408742904663,
+  "auc_midrank": 0.6515503072453108
+}

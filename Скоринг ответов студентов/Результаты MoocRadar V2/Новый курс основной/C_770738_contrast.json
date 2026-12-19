@@ -1,0 +1,10 @@
+{
+  "held_out_course": "C_770738",
+  "all_minus_same_logloss": 0.026437573653614516,
+  "student_bootstrap_95": [
+    0.018174505216506553,
+    0.03510770086276611
+  ],
+  "test_students": 170,
+  "test_targets": 8236
+}
