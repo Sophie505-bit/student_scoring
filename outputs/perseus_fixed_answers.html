@@ -1,0 +1,266 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Прогноз ответа студента</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;margin:2em auto;padding:0 1.2em;max-width:70rem;color:#182934}h1,h2{line-height:1.2}pre{font:14px/1.5 monospace;background:#eef4f6;padding:1em;overflow:auto}summary{cursor:pointer;color:#145169}details{margin:.7em 0}</style><main><h1>Меняют ли видео прогноз при сохранении истории отправок?</h1><p>Перед каждой оцениваемой попыткой обе версии Perseus видят одни и те же последние 20 отправок студента (или все, если их меньше). Для каждой отправки известны давность и принадлежность курсу. Метка — правильность ответа на текущее задание. Архив для запуска — mooccubex_cohort.zip.</p><p>Вторая версия также получает два счётчика сегментов видео и средние признаки последних 20 сегментов: давность, совпадение курса, скорость, начальная позиция и наличие метаданных курса. Время и позиция преобразуются логарифмом до усреднения. Линейный слой видео добавляет этот контекст только при наличии прошлых просмотров. Порядок видеособытий внутри сводки теряется.</p><p>Для каждого из 12 курсов учим модель на других курсах, исключая студентов проверочного курса. Сравниваем на одних и тех же попытках при трёх начальных состояниях. Главная метрика — log loss, меньше лучше. Подгруппа both20 определяется по исходному журналу: оба типа событий и ≥20 действий до попытки.</p><p>Оцениваем только пары «студент — задание» с единственной зарегистрированной отправкой. Для повторных отправок итоговая оценка в источнике не позволяет восстановить правильность первой.</p><details><summary>Показать код ячейки</summary><pre>import hashlib, io, json, sys, types, urllib.request, zipfile
+from pathlib import Path
+from datetime import datetime
+import numpy as np
+import pandas as pd
+import torch
+from torch import nn
+torch.set_num_threads(3)
+device=torch.device(&quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;)
+rev=&quot;abcb36873ea791fa7e15c63cb8ac3036ed7fb401&quot;
+def source(name):
+    return urllib.request.urlopen(f&quot;https://raw.githubusercontent.com/perseus2026/perseus/{rev}/perseus/core/backbone/history/{name}.py&quot;).read()
+# Изолируем два неизменённых модуля upstream от необязательных компонентов CLI.
+def load_encoder():
+    import builtins
+    base=types.ModuleType(&quot;base&quot;)
+    exec(source(&quot;base&quot;),base.__dict__)
+    def imports(name,*args,**kwargs):
+        if name==&quot;perseus.core.backbone.history&quot;: return types.SimpleNamespace(base=base)
+        return builtins.__import__(name,*args,**kwargs)
+    mod={&quot;__name__&quot;:&quot;perseus_bert&quot;,&quot;__builtins__&quot;:dict(vars(builtins),__import__=imports)}
+    exec(source(&quot;bert&quot;),mod)
+    return mod[&quot;Aggregator&quot;]
+Encoder=load_encoder()
+for name in [&quot;mooccubex_cohort.zip&quot;]:
+    if not Path(name).exists():
+        from google.colab import files
+        files.upload()
+z=zipfile.ZipFile(&quot;mooccubex_cohort.zip&quot;)
+with z.open(&quot;first_attempts.csv&quot;) as f: data=pd.read_csv(f)</pre></details><details><summary>Показать код ячейки</summary><pre>L=20
+def tensors(include_video):
+    seq=np.zeros((len(data),L,5),np.float32)
+    kind=np.zeros((len(data),L),np.int64)
+    groups=data.groupby(&quot;user_id&quot;).indices
+    with z.open(&quot;user_histories.jsonl&quot;) as stream:
+        for line in stream:
+            rec=json.loads(line);rows=groups.get(rec[&quot;user_id&quot;])
+            if rows is None: continue
+            ev=rec[&quot;events&quot;] if include_video else [e for e in rec[&quot;events&quot;] if e[&quot;type&quot;]==&quot;submit&quot;]
+            ticks=np.array([round(datetime.fromisoformat(e[&quot;time_utc&quot;]).timestamp()*1e6) for e in ev],dtype=np.int64)
+            typ=np.array([1 if e[&quot;type&quot;]==&quot;submit&quot; else 2 for e in ev])
+            course=np.array([e[&quot;course_id&quot;] for e in ev],dtype=object)
+            def val(e,k):
+                x=e[&quot;features&quot;].get(k)
+                return float(x) if x is not None and np.isfinite(x) else 0.
+            speed=np.array([val(e,&quot;speed&quot;) for e in ev])
+            pos=np.array([val(e,&quot;start_point&quot;) for e in ev])
+            sub=data.iloc[rows];cut=sub.time_us.to_numpy()
+            end=np.searchsorted(ticks,cut)
+            assert np.array_equal(end,sub.prior_events if include_video else sub.prior_answers)
+            ix=end[:,None]-L+np.arange(L)
+            ok=ix&gt;=0;ix=np.maximum(ix,0)
+            kind[rows]=np.where(ok,typ[ix],0)
+            seq[rows,:,0]=np.log1p(np.maximum(cut[:,None]-ticks[ix],0)/1e6)/16
+            seq[rows,:,1]=course[ix]==sub.course_id.to_numpy()[:,None]
+            seq[rows,:,2]=np.clip(speed[ix],0,8)/4
+            seq[rows,:,3]=np.log1p(np.maximum(pos[ix],0))/8
+            seq[rows,:,4]=course[ix]!=None
+    seq[kind==0]=0
+    counts=np.log1p(data[[&quot;prior_answers&quot;,&quot;same_course_answers&quot;,&quot;prior_video_segments&quot;,&quot;same_course_segments&quot;]].to_numpy(np.float32))/6
+    if not include_video: counts[:,2:]=0
+    return tuple(map(torch.from_numpy,(seq,kind,counts,data.target.to_numpy(np.float32))))
+
+def video_context():
+    # Средние признаки до 20 последних сегментов просмотра, строго до попытки.
+    context=np.zeros((len(data),10),dtype=np.float32)
+    context[:,:4]=np.log1p(data[[&quot;prior_answers&quot;,&quot;same_course_answers&quot;,
+                                &quot;prior_video_segments&quot;,&quot;same_course_segments&quot;]].to_numpy(np.float32))/6
+    groups=data.groupby(&quot;user_id&quot;).indices
+    with z.open(&quot;user_histories.jsonl&quot;) as stream:
+        for line in stream:
+            rec=json.loads(line)
+            rows=groups.get(rec[&quot;user_id&quot;])
+            if rows is None: continue
+            sub=data.iloc[rows]
+            videos=[e for e in rec[&quot;events&quot;] if e[&quot;type&quot;]!=&quot;submit&quot;]
+            if not videos:
+                assert sub.prior_video_segments.eq(0).all()
+                continue
+            ticks=np.array([round(datetime.fromisoformat(e[&quot;time_utc&quot;]).timestamp()*1e6) for e in videos])
+            assert np.all(ticks[1:]&gt;=ticks[:-1])
+            cut=sub.time_us.to_numpy()
+            end=np.searchsorted(ticks,cut,side=&quot;left&quot;)
+            assert np.array_equal(end,sub.prior_video_segments)
+            ix=end[:,None]-L+np.arange(L)
+            valid=ix&gt;=0
+            ix=ix.clip(min=0)
+            course=np.array([e[&quot;course_id&quot;] for e in videos],dtype=object)
+            def values(name):
+                raw=np.array([e[&quot;features&quot;].get(name) for e in videos],dtype=float)
+                return np.where(np.isfinite(raw),raw,0.)
+            features=[np.log1p(np.maximum(cut[:,None]-ticks[ix],0)/1e6)/16,
+                      course[ix]==sub.course_id.to_numpy()[:,None],
+                      values(&quot;speed&quot;).clip(0,8)[ix]/4,
+                      np.log1p(values(&quot;start_point&quot;).clip(min=0))[ix]/8,course[ix]!=None]
+            for j,feat in enumerate(features):
+                context[rows,4+j]=(feat*valid).sum(axis=1)/np.maximum(1,valid.sum(axis=1))
+            context[rows,9]=end&gt;0
+    return torch.from_numpy(context)</pre></details><details><summary>Показать код ячейки</summary><pre>class Scorer(nn.Module):
+    def __init__(self,nq,nc):
+        super().__init__()
+        self.submit=nn.Linear(3,16)
+        self.video=nn.Linear(5,16)
+        self.ctx=nn.Linear(4,16)
+        self.q=nn.Embedding(nq+1,16,padding_idx=0)
+        self.c=nn.Embedding(nc+1,16,padding_idx=0)
+        self.hist=Encoder(16,L+1,num_heads=1,num_layers=1,dropout=0.1)
+        self.head=nn.Linear(16,1)
+    def forward(self,s,k,c,q,course):
+        x=torch.where((k==1).unsqueeze(-1),self.submit(s[:,:,[0,1,4]]),self.video(s))
+        context=self.ctx(c[:,:4])+self.video(c[:,4:9])*c[:,9:10]+self.q(q)+self.c(course)
+        x=torch.cat([x,context[:,None,:]],1)
+        valid=torch.cat([k!=0,torch.ones_like(q[:,None],dtype=torch.bool)],1)
+        positions=valid.long().cumsum(1)*valid
+        mask=(~valid[:,None,:]).expand(-1,L+1,-1)
+        h=self.hist(x,positions,positions,mask)
+        return self.head(h[:,-1]).squeeze(-1)</pre></details><details><summary>Показать код ячейки</summary><pre>def experiment(seed, S,K,C,Y):
+    result=np.full(len(data),np.nan)
+    for course_id in sorted(data.course_id.unique()):
+        test=data.course_id.eq(course_id)
+        train=~test &amp; ~data.user_id.isin(data.loc[test,&quot;user_id&quot;])
+        assert set(data.loc[train,&quot;task_id&quot;]).isdisjoint(data.loc[test,&quot;task_id&quot;])
+        def ids_for(col):
+            vocab=pd.Index(data.loc[train,col].unique())
+            return torch.from_numpy(vocab.get_indexer(data[col])+1),len(vocab)
+        Q,nq=ids_for(&quot;task_id&quot;);D,nc=ids_for(&quot;course_id&quot;)
+        torch.manual_seed(seed)
+        model=Scorer(nq,nc).to(device)
+        opt=torch.optim.AdamW(model.parameters(),lr=.002)
+        def batch(ix,training):
+            s,k,c,q,d=[x[ix].to(device) for x in [S,K,C,Q,D]]
+            if training:
+                hidden=torch.rand(len(ix),device=device)&lt;.3
+                q=q.masked_fill(hidden,0);d=d.masked_fill(hidden,0)
+            return model(s,k,c,q,d)
+        perm=np.random.default_rng(42).permutation(np.flatnonzero(train))
+        for start in range(0,len(perm),512):
+            ix=perm[start:start+512]
+            opt.zero_grad()
+            loss=nn.functional.binary_cross_entropy_with_logits(batch(ix,True),Y[ix].to(device))
+            loss.backward();opt.step()
+        model.eval()
+        with torch.no_grad():
+            indices=np.flatnonzero(test)
+            for start in range(0,len(indices),512):
+                ix=indices[start:start+512]
+                result[ix]=batch(ix,False).sigmoid().cpu().numpy()
+        print(course_id,int(test.sum()),flush=True)
+    assert np.isfinite(result).all()
+    return result</pre></details><details><summary>Показать код ячейки</summary><pre>S,K,counts,Y=tensors(False)
+video=video_context()
+plain=torch.zeros_like(video)
+plain[:,:2]=counts[:,:2]
+assert torch.equal(plain[:,:2],video[:,:2])
+for mode,context in [(&quot;answers_only&quot;,plain),(&quot;with_video&quot;,video)]:
+    for seed in [42,43,44]:
+        data[f&quot;{mode}_{seed}&quot;]=experiment(seed,S,K,context,Y)</pre></details><pre>C_1641662 19381
+C_1756063 69032
+C_1822804 38401
+C_2221558 6042
+C_2287011 28121
+C_735164 25233
+C_735342 26355
+C_735364 24234
+C_737492 13902
+C_737592 17784
+C_746997 14928
+C_948083 3940
+C_1641662 19381
+C_1756063 69032
+C_1822804 38401
+C_2221558 6042
+C_2287011 28121
+C_735164 25233
+C_735342 26355
+C_735364 24234
+C_737492 13902
+C_737592 17784
+C_746997 14928
+C_948083 3940
+C_1641662 19381
+C_1756063 69032
+C_1822804 38401
+C_2221558 6042
+C_2287011 28121
+C_735164 25233
+C_735342 26355
+C_735364 24234
+C_737492 13902
+C_737592 17784
+C_746997 14928
+C_948083 3940</pre><details><summary>Показать код ячейки</summary><pre>def scores(g,col):
+    y=g.target.to_numpy();p=np.clip(g[col].to_numpy(float),1e-7,1-1e-7)
+    n=y.sum();m=len(y)-n
+    return {&quot;logloss&quot;:float(-np.where(y,np.log(p),np.log1p(-p)).mean()),
+            &quot;brier&quot;:float(((p-y)**2).mean()),&quot;auc&quot;:(pd.Series(p).rank().to_numpy()[y==1].sum()-n*(n+1)/2)/(n*m) if n*m else np.nan}
+rows=[]
+for group,g in [(&quot;all&quot;,data),(&quot;both20&quot;,data[data.both20]),*data.groupby(&quot;course_id&quot;)]:
+    for seed in [42,43,44]:
+        a=scores(g,f&quot;answers_only_{seed}&quot;);v=scores(g,f&quot;with_video_{seed}&quot;)
+        rows.append(dict(group=group,seed=seed,n=len(g),students=g.user_id.nunique(),
+                         **{&quot;answers_&quot;+k:t for k,t in a.items()},**{&quot;video_&quot;+k:t for k,t in v.items()},
+                         delta_logloss=v[&quot;logloss&quot;]-a[&quot;logloss&quot;]))
+results=pd.DataFrame(rows)
+print(results[results.group.isin([&quot;all&quot;,&quot;both20&quot;])].round(6).to_string(index=False))
+print(&quot;Разница log loss по курсам, усреднена по трём запускам:&quot;)
+print(results[~results.group.isin([&quot;all&quot;,&quot;both20&quot;])].groupby(&quot;group&quot;).delta_logloss.mean().round(5))</pre></details><pre>group  seed      n  students  answers_logloss  answers_brier  answers_auc  video_logloss  video_brier  video_auc  delta_logloss
+   all    42 287353      2251         0.379940       0.109689     0.508889       0.380023     0.109723   0.512624       0.000082
+   all    43 287353      2251         0.375282       0.108641     0.533773       0.377038     0.108889   0.526907       0.001756
+   all    44 287353      2251         0.378584       0.109390     0.517815       0.379934     0.109720   0.515996       0.001350
+both20    42  44125       283         0.324180       0.089111     0.570100       0.324442     0.089137   0.529747       0.000261
+both20    43  44125       283         0.323347       0.088763     0.572228       0.334393     0.090261   0.455557       0.011046
+both20    44  44125       283         0.333112       0.091149     0.500884       0.341610     0.093171   0.458519       0.008498
+Разница log loss по курсам, усреднена по трём запускам:
+group
+C_1641662   -0.00190
+C_1756063    0.00036
+C_1822804    0.00706
+C_2221558    0.00700
+C_2287011    0.00067
+C_735164    -0.00337
+C_735342    -0.00724
+C_735364     0.00005
+C_737492     0.00214
+C_737592    -0.00314
+C_746997     0.01936
+C_948083    -0.00076
+Name: delta_logloss, dtype: float64</pre><h2>Насколько точна оценка разницы?</h2><p>Парный бутстрэп по студентам сохраняет все попытки студента вместе. Интервал описывает неопределённость на этих курсах при уже обученных моделях.</p><details><summary>Показать код ячейки</summary><pre>def paired_interval(g):
+    # Разница потерь на каждой попытке, затем среднее по трём инициализациям.
+    y=g.target.to_numpy()
+    def loss(col):
+        p=g[col].to_numpy().clip(1e-7,1-1e-7)
+        return -np.where(y,np.log(p),np.log1p(-p))
+    delta=np.mean([loss(f&quot;with_video_{s}&quot;)-loss(f&quot;answers_only_{s}&quot;)
+                   for s in [42,43,44]],axis=0)
+    groups=pd.Series(delta).groupby(g.user_id.to_numpy()).agg([&quot;sum&quot;,&quot;size&quot;])
+    rng=np.random.default_rng(42)
+    stats=[]
+    for _ in range(2000):
+        ix=rng.integers(0,len(groups),size=len(groups))
+        stats.append(groups[&quot;sum&quot;].to_numpy()[ix].sum()/groups[&quot;size&quot;].to_numpy()[ix].sum())
+    return [len(g),len(groups),delta.mean(),*np.quantile(stats,[.025,.975])]
+intervals=pd.DataFrame([paired_interval(g) for g in [data,data[data.both20]]],
+    index=[&quot;Все&quot;,&quot;Оба типа и ≥20&quot;],columns=[&quot;Попытки&quot;,&quot;Студенты&quot;,&quot;Δ log loss&quot;,&quot;2.5%&quot;,&quot;97.5%&quot;])
+print(intervals.round(6).to_string())</pre></details><pre>Попытки  Студенты  Δ log loss      2.5%     97.5%
+Все              287353      2251    0.001063 -0.000439  0.002714
+Оба типа и ≥20    44125       283    0.006602 -0.001900  0.016306</pre><h2>Сколько попыток затронуло прежнее ограничение окна?</h2><p>Сравниваем фактическое число отправок среди последних 20 действий с числом доступных отправок в окне только из ответов.</p><details><summary>Показать код ячейки</summary><pre>displaced=np.zeros(len(data),dtype=int)
+groups=data.groupby(&quot;user_id&quot;).indices
+with z.open(&quot;user_histories.jsonl&quot;) as stream:
+    for line in stream:
+        rec=json.loads(line)
+        rows=groups.get(rec[&quot;user_id&quot;])
+        if rows is None: continue
+        events=rec[&quot;events&quot;]
+        submits=np.array([e[&quot;type&quot;]==&quot;submit&quot; for e in events])
+        prefix=np.r_[0,submits.cumsum()]
+        end=data.prior_events.to_numpy()[rows]
+        assert np.array_equal(prefix[end],data.prior_answers.to_numpy()[rows])
+        kept_in_mixed=prefix[end]-prefix[np.maximum(end-20,0)]
+        displaced[rows]=np.minimum(prefix[end],20)-kept_in_mixed
+assert (displaced&gt;=0).all()
+for label,values in [(&quot;Все&quot;,displaced),(&quot;Оба типа и ≥20&quot;,displaced[data.both20])]:
+    print(label,len(values),&quot;с вытеснением:&quot;,int((values&gt;0).sum()),
+          &quot;среднее число вытесненных отправок:&quot;,round(values.mean(),2))</pre></details><pre>Все 287353 с вытеснением: 4240 среднее число вытесненных отправок: 0.05
+Оба типа и ≥20 44125 с вытеснением: 4240 среднее число вытесненных отправок: 0.35</pre><h2>Результат</h2><p>Среднее по трём запускам. Все попытки: log loss по отправкам 0.37794, с видео 0.37900 (разница +0.00106). Длинная смешанная история: log loss по отправкам 0.32688, с видео 0.33348 (разница +0.00660). Отрицательная разница означает улучшение прогноза. Вывод ограничен этой когортой и выбранной сводкой просмотров.</p></main></html>

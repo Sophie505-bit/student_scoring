@@ -1,0 +1,7 @@
+{
+  "submit_only": 0.6365728473750696,
+  "heterogeneous": 0.6419063797511458,
+  "heterogeneous_no_item": 0.6377701674698132,
+  "logistic_base": 0.6149070674574898,
+  "logistic_event_counts": 0.6159005903685196
+}

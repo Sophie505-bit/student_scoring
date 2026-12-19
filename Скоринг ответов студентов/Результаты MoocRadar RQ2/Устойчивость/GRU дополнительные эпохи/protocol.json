@@ -1,0 +1,32 @@
+{
+  "input_sha256": "9FA193F92A24665EC19AA57B9FDE18BE546426043153ABEC7B4FB54F15EA3138",
+  "outer_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "variants": [
+    "same",
+    "all"
+  ],
+  "learning_rates": [
+    0.003
+  ],
+  "batch_options": [
+    256,
+    1024
+  ],
+  "final_starts": [
+    0,
+    1,
+    2
+  ],
+  "max_validation_epochs": 24,
+  "hidden": 32,
+  "weight_decay": 0.0001,
+  "device": "cpu",
+  "selection": "Within each outer training set, 20% of users are held out for validation. Task prior is recomputed from inner training users and is leave-one-out on inner training rows. Select batch size and epoch on validation logloss at fixed learning rate 0.003. Retrain on all outer training users with three new initializations. Average their probabilities; evaluate once on unchanged outer test users.",
+  "caveat": "This is a small prespecified search over batch size and epoch only. Seeds' test users overlap. Course-only response events do not test event-type heterogeneity."
+}

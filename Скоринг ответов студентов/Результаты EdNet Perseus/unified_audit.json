@@ -1,0 +1,11 @@
+{
+  "targets": 35203,
+  "users": 214,
+  "max_events": 40,
+  "submit_feature_dim": 5,
+  "other_feature_dim": 40,
+  "targets_with_history_timestamp_ties": 5329,
+  "event_appearances_at_tied_timestamps": 21814,
+  "tie_order": "timestamp, then submit before other, then original within-type order",
+  "all_events_strictly_before_target": true
+}

@@ -1,0 +1,43 @@
+{
+  "course_counts": {
+    "Artificial_intelligence": {
+      "submissions": 2200,
+      "users": 582,
+      "rows": 28088,
+      "valid_response_rows": 27728
+    },
+    "Introduction_to_artificial_intelligence": {
+      "submissions": 2569,
+      "users": 740,
+      "rows": 24879,
+      "valid_response_rows": 24667
+    }
+  },
+  "users_seen_in_both_source_files": 202,
+  "submission_ids_seen_in_both_source_files": 950,
+  "users_with_distinct_submissions_in_both_courses": 0,
+  "inconsistent_submissions_within_course": 0,
+  "eligible_counts_before_first_attempt_filter": {},
+  "example": null,
+  "ingested": {
+    "Artificial_intelligence": {
+      "rows": 28088,
+      "status:ACCEPTED": 23034,
+      "status:WRONG_ANSWER": 3924,
+      "status:PARTIAL_ACCEPTED": 770,
+      "status:NO_ANSWER": 260,
+      "status:MULTIPLE_ERROR": 100
+    },
+    "Introduction_to_artificial_intelligence": {
+      "rows": 24879,
+      "status:ACCEPTED": 18161,
+      "status:WRONG_ANSWER": 5184,
+      "status:PARTIAL_ACCEPTED": 1322,
+      "status:NO_ANSWER": 162,
+      "status:MULTIPLE_ERROR": 50
+    }
+  },
+  "max_rows_per_course": null,
+  "complete_source_scan": true,
+  "interpretation": "Complete scan of both source files"
+}

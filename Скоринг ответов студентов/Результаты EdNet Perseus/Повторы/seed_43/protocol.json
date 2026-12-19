@@ -1,0 +1,26 @@
+{
+  "seed": 43,
+  "input_sha256": "bbe8fa68a1996503c92bf5271467a8e2320a3324919a20ea2903d37d8cb6881b",
+  "torch_version": "2.15.0+cpu",
+  "numpy_version": "2.5.4",
+  "students": 214,
+  "inner_train_students": 128,
+  "validation_students": 43,
+  "test_students": 43,
+  "inner_train_targets": 21138,
+  "validation_targets": 10434,
+  "outer_train_targets": 31572,
+  "test_targets": 3631,
+  "max_epoch": 30,
+  "batch": 512,
+  "dim": 32,
+  "learning_rate": 0.002,
+  "starts": [
+    0,
+    1
+  ],
+  "same_event_encoders": true,
+  "same_history_and_target_context": true,
+  "selected_epoch_by_validation": true,
+  "full_perseus_pipeline": false
+}

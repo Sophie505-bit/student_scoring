@@ -1,0 +1,11 @@
+model,epoch,validation_logloss
+heterogeneous_no_item,1,0.6699246459503442
+heterogeneous_no_item,2,0.6643174657261146
+heterogeneous_no_item,3,0.6562428806739798
+heterogeneous_no_item,4,0.6544396982129935
+heterogeneous_no_item,5,0.6511265338009112
+heterogeneous_no_item,6,0.6580361562075644
+heterogeneous_no_item,7,0.6535424752626889
+heterogeneous_no_item,8,0.65095319836554
+heterogeneous_no_item,9,0.6505424913109252
+heterogeneous_no_item,10,0.6612071070557215

@@ -1,0 +1,29 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "selection": {
+    "first_attempt_targets": 896879,
+    "excluded_short_history": 215842,
+    "excluded_no_other_course_before_target": 663381,
+    "excluded_invalid_or_repeat_target": 2054,
+    "selected_targets": 17656,
+    "selected_users": 326
+  },
+  "rows": 17656,
+  "shape_seq_all": [
+    17656,
+    20,
+    4
+  ],
+  "shape_seq_same": [
+    17656,
+    20,
+    4
+  ],
+  "protocol": "Same targets/user splits as moocradar_rq2_stability.py. Base features calculated separately per split from training users. Strictly earlier histories, max 20 events, oldest-to-newest. Fourth event field is presence mask. No target-label leakage."
+}

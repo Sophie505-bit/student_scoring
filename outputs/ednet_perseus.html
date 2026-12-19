@@ -1,0 +1,146 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Прогноз ответа студента</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;margin:2em auto;padding:0 1.2em;max-width:70rem;color:#182934}h1,h2{line-height:1.2}pre{font:14px/1.5 monospace;background:#eef4f6;padding:1em;overflow:auto}summary{cursor:pointer;color:#145169}details{margin:.7em 0}</style><main><h1>EdNet-KT4 · правильность ответа при входе в блок вопросов</h1><p>Пилот на первых полностью прочитанных журналах из первых 2 МБ официального архива (лимит 80 студентов). Источник — https://github.com/riiid/ednet . Для повтора загрузите ednet_pilot.zip. При первом открытии блока прогнозируем правильность отдельно по каждому вопросу с зафиксированным ответом. Метка определяется последним выбором до отправки блока. Наблюдаемая история строго предшествует открытию. Повторные открытия блока исключаем из целей.</p><p>Обе сети обучаются с нуля с BERT-агрегатором Perseus. На вход подаётся последовательность до 20 типов действий с типом объекта, дополненная нулями. В одной сети окно содержит только отправки блоков, в другой — все типы действий. Обе получают также часть TOEIC, число ранее оценённых ответов и сглаженную долю верных среди них. Те же три признака доступны логистической регрессии. Скорость, точные интервалы времени и ID вопроса в модели не используются. Пять разбиений по студентам, три эпохи, одна инициализация. Проверяем обобщение на других студентов из данного фрагмента EdNet.</p><details><summary>Показать код ячейки</summary><pre>import hashlib, io, json, sys, types, urllib.request, zipfile
+from pathlib import Path
+from datetime import datetime
+import numpy as np
+import pandas as pd
+import torch
+from torch import nn
+torch.set_num_threads(3)
+device=torch.device(&quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;)
+rev=&quot;abcb36873ea791fa7e15c63cb8ac3036ed7fb401&quot;
+def source(name):
+    return urllib.request.urlopen(f&quot;https://raw.githubusercontent.com/perseus2026/perseus/{rev}/perseus/core/backbone/history/{name}.py&quot;).read()
+# Изолируем два неизменённых модуля upstream от необязательных компонентов CLI.
+def load_encoder():
+    import builtins
+    base=types.ModuleType(&quot;base&quot;)
+    exec(source(&quot;base&quot;),base.__dict__)
+    def imports(name,*args,**kwargs):
+        if name==&quot;perseus.core.backbone.history&quot;: return types.SimpleNamespace(base=base)
+        return builtins.__import__(name,*args,**kwargs)
+    mod={&quot;__name__&quot;:&quot;perseus_bert&quot;,&quot;__builtins__&quot;:dict(vars(builtins),__import__=imports)}
+    exec(source(&quot;bert&quot;),mod)
+    return mod[&quot;Aggregator&quot;]
+Encoder=load_encoder()
+
+if not Path(&quot;ednet_pilot.zip&quot;).exists():
+    from google.colab import files
+    files.upload()
+z=zipfile.ZipFile(&quot;ednet_pilot.zip&quot;)
+qs=pd.read_csv(z.open(&quot;questions.csv&quot;)).set_index(&quot;question_id&quot;)
+keys=qs.to_dict(&quot;index&quot;)</pre></details><details><summary>Показать код ячейки</summary><pre>rows=[]; histories=[]; inputs=[[],[]]
+for file in sorted(n for n in z.namelist() if n.startswith(&quot;u&quot;)):
+    df=pd.read_csv(z.open(file)).sort_values(&quot;timestamp&quot;,kind=&quot;stable&quot;)
+    timestamps=df.timestamp.to_numpy()
+    # Токен показывает действие и тип объекта: вопрос, блок или учебный материал.
+    tokens=(df.action_type+&quot;:&quot;+df.item_id.fillna(&quot;&quot;).astype(str).str[:1]).to_numpy()
+    submit_ix=np.flatnonzero(df.action_type.eq(&quot;submit&quot;))
+    seen=set(); active=None; graded=[]
+    for i,r in enumerate(df.itertuples(index=False)):
+        item=str(r.item_id)
+        if r.action_type==&quot;enter&quot; and item.startswith(&quot;b&quot;):
+            active=item; fresh=item not in seen; seen.add(item); pending={}
+            start=r.timestamp
+            end=np.searchsorted(timestamps,start,side=&quot;left&quot;)
+            windows=[submit_ix[:np.searchsorted(submit_ix,end)][-20:],np.arange(max(0,end-20),end)]
+            prior=graded[:-1] if graded and graded[-1][0]&gt;=start else graded
+            # При равных метках времени исключаем все совпадающие отправки.
+            prev=[(n,c) for t,n,c in prior if t&lt;start]
+            count=sum(n for n,c in prev); right=sum(c for n,c in prev)
+        elif r.action_type==&quot;respond&quot; and active and item in keys and keys[item][&quot;bundle_id&quot;]==active:
+            pending[item]=r.user_answer
+        elif r.action_type==&quot;submit&quot; and active==item:
+            marks={q:int(a==keys[q][&quot;correct_answer&quot;]) for q,a in pending.items() if a in (&quot;a&quot;,&quot;b&quot;,&quot;c&quot;,&quot;d&quot;)}
+            if fresh:
+                for q,y in marks.items():
+                    rows.append((file[:-4],start,q,int(keys[q][&quot;part&quot;]),end,count,right,y))
+                    for dest,ix in zip(inputs,windows):
+                        assert (timestamps[ix]&lt;start).all()
+                        dest.append(tokens[ix].tolist())
+            graded.append((r.timestamp,len(marks),sum(marks.values())))
+            active=None
+data=pd.DataFrame(rows,columns=[&quot;student&quot;,&quot;time_ms&quot;,&quot;question&quot;,&quot;part&quot;,&quot;prior_events&quot;,&quot;count&quot;,&quot;right&quot;,&quot;target&quot;])
+assert not data.duplicated([&quot;student&quot;,&quot;question&quot;]).any()
+print(&quot;Студенты с целями, попытки, вопросы:&quot;,data.student.nunique(),len(data),data.question.nunique())
+print(data.head().to_string(index=False))
+print(&quot;История перед первой строкой с ≥20 действиями:&quot;,inputs[1][np.flatnonzero(data.prior_events&gt;=20)[0]])</pre></details><pre>Студенты с целями, попытки, вопросы: 79 2852 1997
+student       time_ms question  part  prior_events  count  right  target
+ u12223 1566549126816    q6294     5             0      0      0       1
+ u12223 1566549163220    q8662     5             3      1      1       1
+ u12223 1566549181871    q6472     5             6      2      2       1
+ u12223 1566549210167      q99     1             9      3      3       1
+ u12223 1566549239204    q3633     5            14      4      4       0
+История перед первой строкой с ≥20 действиями: [&#x27;enter:b&#x27;, &#x27;respond:q&#x27;, &#x27;submit:b&#x27;, &#x27;enter:b&#x27;, &#x27;respond:q&#x27;, &#x27;submit:b&#x27;, &#x27;enter:b&#x27;, &#x27;respond:q&#x27;, &#x27;submit:b&#x27;, &#x27;enter:b&#x27;, &#x27;play_audio:b&#x27;, &#x27;pause_audio:b&#x27;, &#x27;respond:q&#x27;, &#x27;submit:b&#x27;, &#x27;enter:b&#x27;, &#x27;respond:q&#x27;, &#x27;submit:b&#x27;, &#x27;enter:b&#x27;, &#x27;respond:q&#x27;, &#x27;submit:b&#x27;]</pre><details><summary>Показать код ячейки</summary><pre>torch.set_num_threads(2)
+x=np.column_stack([np.log1p(data[&quot;count&quot;])/6,(data.right+1)/(data[&quot;count&quot;]+2),
+                   *(data.part==i for i in range(1,8))]).astype(&quot;float32&quot;)
+X=torch.tensor(x); Y=torch.tensor(data.target.to_numpy(),dtype=torch.float32)
+class Network(nn.Module):
+    def __init__(self,n):
+        super().__init__()
+        self.context=nn.Linear(X.shape[1],16)
+        self.event=nn.Embedding(n+1,16,padding_idx=0)
+        self.encoder=Encoder(16,21,num_heads=1,num_layers=1,dropout=.1)
+        self.head=nn.Linear(16,1)
+    def forward(self,x,k):
+        seq=torch.cat([self.event(k),self.context(x)[:,None]],1)
+        valid=torch.cat([k!=0,torch.ones_like(k[:,:1],dtype=torch.bool)],1)
+        pos=valid.long().cumsum(1)*valid
+        h=self.encoder(seq,pos,pos,(~valid[:,None,:]).expand(-1,21,-1))
+        return self.head(h[:,-1]).flatten()
+users=np.random.default_rng(42).permutation(sorted(data.student.unique()))
+data[&quot;fold&quot;]=data.student.map({u:i%5 for i,u in enumerate(users)})
+for fold in range(5):
+    test=np.flatnonzero(data.fold==fold); train=np.flatnonzero(data.fold!=fold)
+    assert set(data.student.iloc[test]).isdisjoint(data.student.iloc[train])
+    # Логистическая регрессия по прошлой точности, числу ответов и части TOEIC.
+    linear=nn.Linear(X.shape[1],1)
+    with torch.no_grad(): linear.weight.zero_();linear.bias.zero_()
+    opt=torch.optim.LBFGS(linear.parameters(),max_iter=100,line_search_fn=&quot;strong_wolfe&quot;)
+    def closure():
+        opt.zero_grad()
+        loss=nn.functional.binary_cross_entropy_with_logits(linear(X[train]).flatten(),Y[train])+linear.weight.square().sum()/(2*len(train))
+        loss.backward()
+        return loss
+    opt.step(closure)
+    with torch.no_grad(): data.loc[test,&quot;logistic&quot;]=linear(X[test]).flatten().sigmoid().numpy()
+    for mode,windows in zip([&quot;submits&quot;,&quot;mixed&quot;],inputs):
+        vocab={k:i+1 for i,k in enumerate(sorted({k for j in train for k in windows[j]}))}
+        # Неизвестный токен имеет отдельный индекс, ноль означает паддинг.
+        K=torch.tensor([[0]*(20-len(win))+[vocab.get(k,len(vocab)+1) for k in win] for win in windows])
+        torch.manual_seed(42);model=Network(len(vocab)+1)
+        opt=torch.optim.AdamW(model.parameters(),lr=.002)
+        rng=np.random.default_rng(42)
+        for epoch in range(3):
+            for batch in np.array_split(rng.permutation(train),int(np.ceil(len(train)/256))):
+                opt.zero_grad()
+                loss=nn.functional.binary_cross_entropy_with_logits(model(X[batch],K[batch]),Y[batch])
+                loss.backward();opt.step()
+        model.eval()
+        with torch.no_grad():
+            for batch in np.array_split(test,int(np.ceil(len(test)/256))):
+                data.loc[batch,mode]=model(X[batch],K[batch]).sigmoid().numpy()</pre></details><details><summary>Показать код ячейки</summary><pre>def report(g):
+    losses={}
+    for name in [&quot;logistic&quot;,&quot;submits&quot;,&quot;mixed&quot;]:
+        p=g[name].to_numpy().clip(1e-7,1-1e-7)
+        assert np.isfinite(p).all()
+        losses[name]=-np.where(g.target,np.log(p),np.log1p(-p))
+        print(name,round(losses[name].mean(),6),round(np.mean((p-g.target)**2),6))
+    delta=losses[&quot;mixed&quot;]-losses[&quot;submits&quot;]
+    a=pd.Series(delta).groupby(g.student.to_numpy()).agg([&quot;sum&quot;,&quot;size&quot;]).to_numpy()
+    ix=np.random.default_rng(42).integers(len(a),size=(2000,len(a)))
+    sums,counts=a[ix].sum(axis=1).T
+    print(&quot;Разница mixed − submits, 95% интервал по студентам:&quot;,delta.mean(),np.quantile(sums/counts,[.025,.975]))
+for title,g in [(&quot;Все&quot;,data),(&quot;≥20 событий&quot;,data[data.prior_events&gt;=20])]:
+    print(title,len(g),g.student.nunique(),&quot;модель / log loss / Brier&quot;)
+    report(g)
+data.to_csv(&quot;ednet_pilot_predictions.csv.gz&quot;,index=False)</pre></details><pre>Все 2852 79 модель / log loss / Brier
+logistic 0.657688 0.231354
+submits 0.662729 0.234966
+mixed 0.667919 0.237297
+Разница mixed − submits, 95% интервал по студентам: 0.0051900134 [-0.00220667  0.01225452]
+≥20 событий 2429 54 модель / log loss / Brier
+logistic 0.651156 0.22796
+submits 0.659524 0.233415
+mixed 0.66261 0.234687
+Разница mixed − submits, 95% интервал по студентам: 0.003085934 [-0.00576561  0.00981157]</pre></main></html>

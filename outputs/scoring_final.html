@@ -1,0 +1,223 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Прогноз ответа студента</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;margin:2em auto;padding:0 1.2em;max-width:70rem;color:#182934}h1,h2{line-height:1.2}pre{font:14px/1.5 monospace;background:#eef4f6;padding:1em;overflow:auto}summary{cursor:pointer;color:#145169}details{margin:.7em 0}</style><main><h1>Вероятность правильного первого ответа студента</h1><p>Исследовательский отчёт. В Colab выполните все ячейки и выберите scoring_report_data.zip при запросе. Архив содержит метки и уже рассчитанные прогнозы на отложенных примерах. Ноутбук пересчитывает качество и калибровку. Обучение описано в отдельных экспериментальных ноутбуках.</p><p>На MOOCCubeX проверялся перенос на новый курс с исключением его студентов из обучения, на остальных источниках — прогноз для отложенных студентов. MOOCCubeX ограничен единственными отправками, ITAP — парами с восстанавливаемой меткой, ASSISTments — основными задачами с ответом в качестве первого действия, EdNet — оценёнными вопросами при первом открытии блока.</p><h2>1. Что дают статьи для постановки эксперимента</h2><p>Целевой отбор, 2022–2026 включительно. Ранг площадки зафиксирован по [CORE 2023](https://portal.core.edu.au/conf-ranks/?source=CORE2023). Включены публикации о переносе и работы, обосновывающие выбор данных, уровня таргета и бейзлайна. Численные результаты ниже принадлежат авторам. Опубликованные AUC нельзя напрямую переносить на отобранные здесь первые попытки.</p><p><strong>AdaptKT · WSDM 2022, A.</strong> Авторы рассматривают два вида переноса: между школами и между математикой и физикой. Метод отбирает релевантные примеры исходного домена по тексту вопросов, согласует представления и дообучается на размеченной части целевого домена. Для нашей задачи это протокол адаптации с небольшим количеством целевых ответов. Его следует измерять отдельно от переноса без дообучения. [Полный текст, таблицы 3–4](https://yxonic.github.io/pdfs/cheng2022adaptkt.pdf)</p><p><strong>DTransKT · WWW 2026, A\*.</strong> Первый модуль сопоставляет узлы графов, построенных по траекториям студентов, второй извлекает переносимую семантику из текста с помощью языковой модели. Авторы подключают эти модули к семи базовым KT-моделям и исследуют прямой перенос между дисциплинами. Для курса с новыми ID заданий особенно интересен текстовый канал. Цифры в таблице — среднее улучшение, сообщённое авторами. [Публикация](https://doi.org/10.1145/3774904.3792501) · [Реализация](https://github.com/Dual-KT/DTransKT)</p><p><strong>pyKT · NeurIPS 2022, A\*, Datasets and Benchmarks.</strong> Авторы приводят к общему протоколу десять моделей на семи наборах, сравнивают прогноз по навыку и по целому вопросу. Если развернуть вопрос с несколькими навыками в несколько строк, можно подсмотреть его же ответ через соседнюю строку. Для нашего таргета единица разбиения и подсчёта метрик — одна отправка. Модели в таблице оценены внутри конкретных датасетов. [Статья, таблицы 2–3](https://proceedings.neurips.cc/paper_files/paper/2022/file/75ca2b23d9794f02a92449af65a57556-Paper-Datasets_and_Benchmarks.pdf) · [Код](https://github.com/pykt-team/pykt-toolkit)</p><p><strong>MoocRadar · SIGIR 2023, A\*.</strong> Авторы связывают упражнения MOOC с понятиями разной детализации, когнитивными метками и контекстом обучения. Сравнивают модели последовательного прогноза и когнитивной диагностики, а также варианты с признаками просмотра видео. Работа позволяет проверить, добавляет ли контекст пользу сверх истории правильности. Релиз происходит из MOOCCubeX, поэтому совместное использование двух наборов требует проверки пересечений. [Статья](https://doi.org/10.1145/3539618.3591898) · [Данные и код](https://github.com/THU-KEG/MOOC-Radar)</p><p><strong>Uncertainty-aware Knowledge Tracing · AAAI 2025, A\*.</strong> UKT представляет взаимодействия распределениями и использует внимание на основе расстояния Васерштейна. Авторы оценивают, насколько модель различает правильные и неправильные будущие ответы. На Eedi прирост AUC не означает рост accuracy при выбранном пороге. Для вероятностного скоринга потребуется отдельная оценка калибровки. [Статья, таблицы 1–2](https://ojs.aaai.org/index.php/AAAI/article/download/35007/37162) · [Код](https://github.com/UncertaintyForKnowledgeTracing/UKT)</p><p>| ML-задача | Датасет в статье | Модель и код | Метрика и протокол |
+|---|---|---|---|
+| Перенос прогноза между школами и предметами | Zhixue: zx.math, zx.physics, школы A–D | AdaptKT, публичный авторский репозиторий не подтверждён | AUC 0,7637 для A→B и 0,7524 для B→A, с адаптацией |
+| Прямой перенос между дисциплинами | Исходные и целевые дисциплины эксперимента DTransKT; имена отдельных корпусов по доступной аннотации не установлены | DTransKT, код по ссылке выше | Средние улучшения ACC 14,2% и AUC 4,5% в авторской формулировке |
+| Следующий ответ с агрегацией навыков на уровне вопроса | AS2009, AL2005, BD2006, NIPS34. Также в бенчмарке Statics2011, AS2015, POJ | AKT и ещё 9 моделей, код pyKT | AUC AKT 0,7853 / 0,8306 / 0,8208 / 0,8033 соответственно для первых четырёх наборов |
+| Следующий ответ и диагностика освоения понятий | MoocRadar | DKT, DKT+, DKVMN, MIRT, NCDM и др., код авторов | AUC DKVMN при грубой/тонкой разметке понятий 0,836 / 0,876 |
+| Следующий ответ с учётом неопределённости | AS2009, AL2005, BD2006, NIPS34, AS2015, POJ | UKT, код авторов | На NIPS34 AUC 0,8035 и ACC 0,7316. У AKT в том же сравнении 0,7960 и 0,7323 |</p><h2>2. Какие версии данных сравниваются</h2><p>Шесть кандидатов имеют разные роли. <strong>MOOCCubeX</strong> — исходная платформа для MoocRadar; <strong>EdNet-KT4</strong> добавлен как источник событий разных типов. <strong>Cognitive Tutor</strong> ниже — конкретный файл примеров pyBKT, его результаты не приписываются версиям AL2005/BD2006 из статей. Для <strong>Eedi</strong> используется только train задач 3/4, для <strong>ASSISTments</strong> — выгрузка skill-builder с несколькими строками на навык. Для <strong>MoocRadar</strong> фактически проверяется производная открытая версия. Учебный курс, школа, программа, часть TOEIC и набор навыков — разные единицы домена.</p><h2>Пригодность шести источников</h2><p>| Приоритет | Датасет | Для какого эксперимента подходит | Главное ограничение |
+|---|---|---|---|
+| 1 | MOOCCubeX | Основной эксперимент: перенос на новый реальный курс с историей отправок и видео | Сохранять уникальную привязку к курсу. Метка первой попытки однозначна при attempts=1. Нужны полные траектории и проверка часов |
+| 2 | EdNet-KT4 | Проверка, добавляют ли клики, лекции и контекст интерфейса качество сверх последовательности ответов | Один экзаменационный контекст TOEIC. Перенос между частями теста имеет иной смысл |
+| 3 | MoocRadar | Сопоставление заданий разных курсов по текстам, понятиям и когнитивным меткам оригинала | В проверенной производной версии остаётся порядок, но теряются курс и время. Для строгого теста нужен исходный журнал; перекрытие с MOOCCubeX исключает независимую внешнюю проверку |
+| 4 | Eedi (NIPS34) | Бейзлайн на явных бинарных метках и внешняя проверка скоринга по истории ответов | Нет отдельного кликового журнала. При совпадающих метках времени порядок ответов неизвестен |
+| 5 | ASSISTments 2009–10 | Контроль на уровне задачи с навыками и метаданными назначения | Подсказки агрегированы. Доступен порядковый ID; назначение или класс не доказывают наличие разных курсов |
+| 6 | Cognitive Tutor, выгрузка pyBKT | Контроль на уровне шага решения и проверка аккуратной работы с несколькими временами | Единица оценки — шаг; исход первого действия может включать подсказку. Для оценки целой задачи понадобится отдельное определение метки |</p><h2>Данные и модели для итогового сравнения</h2><p>MOOCCubeX: logistic — регрессия по отправкам, perseus — исходная сеть со смешанным окном, answers и video — сети с фиксированными последними отправками без видеосводки и с ней. EdNet: logistic — регрессия, submits и mixed — сети с окнами отправок и всех действий. ASSISTments: base и hints — регрессии без прошлых подсказок и с ними. ITAP: task и history — регрессии по заданию и с числом ранее начатых заданий. Для сетей с тремя запусками здесь анализируем среднюю вероятность для каждой строки (ансамбль). В исходных экспериментах усредняли ошибки отдельных запусков. Меньшие log loss и Brier означают более точные вероятности.</p><details><summary>Показать код ячейки</summary><pre>from pathlib import Path
+from zipfile import ZipFile
+import numpy as np
+import pandas as pd
+archive=Path(&quot;scoring_report_data.zip&quot;)
+if not archive.exists():
+    from google.colab import files
+    archive=Path(next(k for k in files.upload() if k.endswith(&quot;.zip&quot;)))
+with ZipFile(archive) as z:
+    frames={Path(k).stem:pd.read_csv(z.open(k)) for k in z.namelist()}
+assert {k:len(v) for k,v in frames.items()}=={&quot;MOOCCubeX&quot;:287353,&quot;EdNet&quot;:4593,&quot;ASSISTments&quot;:245862,&quot;ITAP&quot;:679}</pre></details><h2>Насколько можно доверять вероятностям</h2><p>Для каждой модели разбиваем шкалу от 0 до 1 на десять равных диапазонов. Сравниваем среднюю вероятность с фактической долей верных ответов внутри каждого диапазона. ECE — средний абсолютный разрыв, взвешенный по числу ответов. Bias — средний прогноз минус доля верных: положительное значение означает завышение. Разбиение фиксировано до подсчёта. Средние по попыткам сильнее отражают студентов с длинной историей. В малых группах оценки менее точны.</p><details><summary>Показать код ячейки</summary><pre>summary=[]; bins=[]
+def evaluate(name,group,model,g):
+    y=g.target.to_numpy(); p=g[model].to_numpy()
+    assert np.isfinite(p).all() and ((p&gt;=0)&amp;(p&lt;=1)).all() and set(y)&lt;={0,1}
+    idx=np.minimum((10*p).astype(int),9)
+    errors=[]
+    for b in np.unique(idx):
+        mask=idx==b
+        pred=p[mask].mean(); actual=y[mask].mean()
+        errors.append(mask.mean()*abs(pred-actual))
+        bins.append([name,group,model,int(b),int(mask.sum()),g.loc[mask,&quot;student&quot;].nunique(),pred,actual])
+    safe=p.clip(1e-7,1-1e-7)
+    summary.append([name,group,model,len(g),g.student.nunique(),-np.where(y,np.log(safe),np.log1p(-safe)).mean(),((y-p)**2).mean(),sum(errors),p.mean()-y.mean()])
+for name,g in frames.items():
+    groups=[(&quot;all&quot;,g),*[(k,v) for k,v in g.groupby(np.where(g.prior_steps&gt;=20,&quot;20+&quot;,&quot;0–19&quot;))]]
+    if &quot;course&quot; in g: groups.extend(g.groupby(&quot;course&quot;))
+    for group,part in groups:
+        for model in g.columns.difference([&quot;student&quot;,&quot;target&quot;,&quot;prior_steps&quot;,&quot;course&quot;]):
+            evaluate(name,group,model,part)
+scores=pd.DataFrame(summary,columns=[&quot;dataset&quot;,&quot;group&quot;,&quot;model&quot;,&quot;n&quot;,&quot;students&quot;,&quot;logloss&quot;,&quot;brier&quot;,&quot;ECE&quot;,&quot;bias&quot;])
+cal=pd.DataFrame(bins,columns=[&quot;dataset&quot;,&quot;group&quot;,&quot;model&quot;,&quot;bin&quot;,&quot;n&quot;,&quot;students&quot;,&quot;predicted&quot;,&quot;observed&quot;])
+print(scores.query(&quot;group==&#x27;all&#x27;&quot;).round(4).to_string(index=False))</pre></details><pre>dataset group    model      n  students  logloss  brier    ECE    bias
+  MOOCCubeX   all  answers 287353      2251   0.3769 0.1090 0.0241 -0.0068
+  MOOCCubeX   all logistic 287353      2251   0.3894 0.1110 0.0468  0.0328
+  MOOCCubeX   all  perseus 287353      2251   0.3821 0.1102 0.0326 -0.0107
+  MOOCCubeX   all    video 287353      2251   0.3778 0.1092 0.0260 -0.0090
+      EdNet   all logistic   4593       126   0.6428 0.2257 0.0108 -0.0046
+      EdNet   all    mixed   4593       126   0.6421 0.2251 0.0299  0.0028
+      EdNet   all  submits   4593       126   0.6414 0.2248 0.0235  0.0035
+ASSISTments   all     base 245862      4126   0.5312 0.1771 0.0084  0.0005
+ASSISTments   all    hints 245862      4126   0.5302 0.1767 0.0084  0.0005
+       ITAP   all  history    679        84   0.5396 0.1821 0.0692  0.0002
+       ITAP   all     task    679        84   0.5372 0.1810 0.0486  0.0005</pre><details><summary>Показать код ячейки</summary><pre>print(scores[~scores.group.eq(&quot;all&quot;)].round(4).to_string(index=False))
+print(&quot;Диапазон 70–80%, все попытки&quot;)
+print(cal.query(&quot;group==&#x27;all&#x27; and bin==7&quot;).round(4).to_string(index=False))
+scores.to_csv(&quot;scoring_metrics.csv&quot;,index=False)
+cal.to_csv(&quot;scoring_calibration.csv&quot;,index=False)</pre></details><pre>dataset     group    model      n  students  logloss  brier    ECE    bias
+  MOOCCubeX      0–19  answers  33078      1951   0.4713 0.1465 0.0233  0.0159
+  MOOCCubeX      0–19 logistic  33078      1951   0.4938 0.1513 0.0650  0.0650
+  MOOCCubeX      0–19  perseus  33078      1951   0.4777 0.1483 0.0393  0.0141
+  MOOCCubeX      0–19    video  33078      1951   0.4716 0.1466 0.0240  0.0147
+  MOOCCubeX       20+  answers 254275      1878   0.3646 0.1041 0.0288 -0.0097
+  MOOCCubeX       20+ logistic 254275      1878   0.3758 0.1057 0.0528  0.0286
+  MOOCCubeX       20+  perseus 254275      1878   0.3697 0.1052 0.0368 -0.0139
+  MOOCCubeX       20+    video 254275      1878   0.3656 0.1043 0.0307 -0.0121
+  MOOCCubeX C_1641662  answers  19381       200   0.4386 0.1337 0.0501  0.0364
+  MOOCCubeX C_1641662 logistic  19381       200   0.4590 0.1375 0.0676  0.0676
+  MOOCCubeX C_1641662  perseus  19381       200   0.4350 0.1329 0.0571  0.0282
+  MOOCCubeX C_1641662    video  19381       200   0.4365 0.1333 0.0581  0.0306
+  MOOCCubeX C_1756063  answers  69032       200   0.2994 0.0789 0.0579 -0.0577
+  MOOCCubeX C_1756063 logistic  69032       200   0.2824 0.0751 0.0028 -0.0018
+  MOOCCubeX C_1756063  perseus  69032       200   0.3017 0.0795 0.0569 -0.0569
+  MOOCCubeX C_1756063    video  69032       200   0.2994 0.0790 0.0557 -0.0557
+  MOOCCubeX C_1822804  answers  38401       199   0.2384 0.0556 0.0830 -0.0830
+  MOOCCubeX C_1822804 logistic  38401       199   0.2145 0.0507 0.0425 -0.0425
+  MOOCCubeX C_1822804  perseus  38401       199   0.2524 0.0591 0.1036 -0.1036
+  MOOCCubeX C_1822804    video  38401       199   0.2456 0.0573 0.0929 -0.0929
+  MOOCCubeX C_2221558  answers   6042       200   0.6755 0.2279 0.1450  0.1450
+  MOOCCubeX C_2221558 logistic   6042       200   0.7532 0.2447 0.1962  0.1962
+  MOOCCubeX C_2221558  perseus   6042       200   0.6572 0.2231 0.1299  0.1299
+  MOOCCubeX C_2221558    video   6042       200   0.6822 0.2292 0.1504  0.1504
+  MOOCCubeX C_2287011  answers  28121       200   0.2280 0.0532 0.0765 -0.0765
+  MOOCCubeX C_2287011 logistic  28121       200   0.2177 0.0507 0.0550 -0.0550
+  MOOCCubeX C_2287011  perseus  28121       200   0.2274 0.0532 0.0781 -0.0781
+  MOOCCubeX C_2287011    video  28121       200   0.2286 0.0533 0.0767 -0.0767
+  MOOCCubeX  C_735164  answers  25233       200   0.1470 0.0203 0.1294 -0.1294
+  MOOCCubeX  C_735164 logistic  25233       200   0.1333 0.0166 0.1176 -0.1176
+  MOOCCubeX  C_735164  perseus  25233       200   0.1513 0.0221 0.1326 -0.1326
+  MOOCCubeX  C_735164    video  25233       200   0.1436 0.0196 0.1264 -0.1264
+  MOOCCubeX  C_735342  answers  26355       200   0.6927 0.2251 0.1612  0.1612
+  MOOCCubeX  C_735342 logistic  26355       200   0.7616 0.2370 0.1958  0.1958
+  MOOCCubeX  C_735342  perseus  26355       200   0.7177 0.2296 0.1739  0.1739
+  MOOCCubeX  C_735342    video  26355       200   0.6854 0.2236 0.1567  0.1567
+  MOOCCubeX  C_735364  answers  24234       200   0.3873 0.1145 0.0224  0.0139
+  MOOCCubeX  C_735364 logistic  24234       200   0.4004 0.1173 0.0452  0.0452
+  MOOCCubeX  C_735364  perseus  24234       200   0.3897 0.1150 0.0040  0.0033
+  MOOCCubeX  C_735364    video  24234       200   0.3872 0.1144 0.0054  0.0052
+  MOOCCubeX  C_737492  answers  13902        52   0.4916 0.1503 0.0758  0.0734
+  MOOCCubeX  C_737492 logistic  13902        52   0.5203 0.1548 0.1000  0.1000
+  MOOCCubeX  C_737492  perseus  13902        52   0.4856 0.1488 0.0594  0.0572
+  MOOCCubeX  C_737492    video  13902        52   0.4933 0.1503 0.0710  0.0685
+  MOOCCubeX  C_737592  answers  17784       200   0.5080 0.1623 0.0593  0.0587
+  MOOCCubeX  C_737592 logistic  17784       200   0.5590 0.1728 0.1118  0.1118
+  MOOCCubeX  C_737592  perseus  17784       200   0.5117 0.1632 0.0633  0.0621
+  MOOCCubeX  C_737592    video  17784       200   0.5049 0.1615 0.0525  0.0520
+  MOOCCubeX  C_746997  answers  14928       200   0.7003 0.2361 0.1606  0.1590
+  MOOCCubeX  C_746997 logistic  14928       200   0.8288 0.2591 0.2201  0.2201
+  MOOCCubeX  C_746997  perseus  14928       200   0.7122 0.2381 0.1636  0.1632
+  MOOCCubeX  C_746997    video  14928       200   0.7184 0.2389 0.1679  0.1679
+  MOOCCubeX  C_948083  answers   3940       200   0.4609 0.1432 0.0164  0.0100
+  MOOCCubeX  C_948083 logistic   3940       200   0.4829 0.1479 0.0695  0.0695
+  MOOCCubeX  C_948083  perseus   3940       200   0.4627 0.1438 0.0314  0.0107
+  MOOCCubeX  C_948083    video   3940       200   0.4605 0.1431 0.0153  0.0061
+      EdNet      0–19 logistic    657       125   0.6970 0.2518 0.0540  0.0317
+      EdNet      0–19    mixed    657       125   0.6856 0.2462 0.0281 -0.0186
+      EdNet      0–19  submits    657       125   0.6811 0.2440 0.0295 -0.0100
+      EdNet       20+ logistic   3936        86   0.6338 0.2213 0.0177 -0.0107
+      EdNet       20+    mixed   3936        86   0.6348 0.2216 0.0303  0.0064
+      EdNet       20+  submits   3936        86   0.6348 0.2216 0.0228  0.0057
+ASSISTments      0–19     base  46841      4099   0.5326 0.1773 0.0241 -0.0177
+ASSISTments      0–19    hints  46841      4099   0.5313 0.1767 0.0234 -0.0142
+ASSISTments       20+     base 199021      2191   0.5309 0.1770 0.0089  0.0047
+ASSISTments       20+    hints 199021      2191   0.5299 0.1767 0.0084  0.0039
+       ITAP      0–19  history    679        84   0.5396 0.1821 0.0692  0.0002
+       ITAP      0–19     task    679        84   0.5372 0.1810 0.0486  0.0005
+Диапазон 70–80%, все попытки
+    dataset group    model  bin     n  students  predicted  observed
+  MOOCCubeX   all  answers    7 10196      2090     0.7816    0.8567
+  MOOCCubeX   all logistic    7   192       187     0.7858    0.8906
+  MOOCCubeX   all  perseus    7 15805      2042     0.7784    0.8711
+  MOOCCubeX   all    video    7 11714      2082     0.7794    0.8496
+      EdNet   all logistic    7  1104        33     0.7454    0.7328
+      EdNet   all    mixed    7  1328        22     0.7556    0.7161
+      EdNet   all  submits    7  1299        19     0.7583    0.7275
+ASSISTments   all     base    7 59607      3560     0.7525    0.7412
+ASSISTments   all    hints    7 59319      3564     0.7526    0.7414
+       ITAP   all  history    7    66        48     0.7378    0.6818
+       ITAP   all     task    7    74        49     0.7358    0.7297</pre><h2>Примеры исходных данных</h2><p>Сохранённые примеры из первичного разведочного анализа. Размеры относятся к указанным таблицам и срезам.</p><h2>MOOCCubeX · курсы, отправки и просмотр видео</h2><p>В полной публикации — 4 216 курсов и свыше 296 млн поведенческих записей. Для ответов берём целые строки из первых 1,5 МБ, для видео — из первых 0,9 МБ. В ответах ключи — user_id, problem_id и submit_time. Запись содержит число попыток и итоговую правильность. Для точного таргета сохраняем <strong>только attempts = 1</strong>: результат после нескольких попыток не раскрывает первый ответ. Такой фильтр может смещать долю успехов. Видео разворачивается до сегмента. start_point — позиция внутри ролика в секундах, local_start_time — часы события Unix, speed — скорость. Конец сегмента становится известен позже и в событие начала не включён. В демонстрации для submit_time принято время Китая (Asia/Shanghai); до промышленного объединения журналов смещение нужно проверить на совместных сессиях. [Данные и схема](https://github.com/THU-KEG/MOOCCubeX)</p><p>```text
+Отправки · 8,893 строк × 7 полей
+log_id  problem_id  user_id  is_correct  attempts  score          submit_time
+0  10000_6906522  Pm_6906522  U_10000           0         1    NaN  2020-10-27 10:11:56
+1  10000_6906523  Pm_6906523  U_10000           0         1    NaN  2020-10-27 10:12:13
+Пропуски по полям: {&#x27;log_id&#x27;: 0, &#x27;problem_id&#x27;: 0, &#x27;user_id&#x27;: 0, &#x27;is_correct&#x27;: 0, &#x27;attempts&#x27;: 0, &#x27;score&#x27;: 166, &#x27;submit_time&#x27;: 0}
+Видеожурнал на уровне пользователя: (1470, 2) [&#x27;seq&#x27;, &#x27;user_id&#x27;]
+user_id   video_id                                                                segment
+0   U_112  V_1395633  {&#x27;start_point&#x27;: 130.0, &#x27;end_point&#x27;: 190.0, &#x27;speed&#x27;: 1.0, &#x27;local_st...
+1   U_112  V_1395633  {&#x27;start_point&#x27;: 220.0, &#x27;end_point&#x27;: 250.0, &#x27;speed&#x27;: 1.0, &#x27;local_st...
+Пользователи и с ответами, и с видео: 4
+Привязка Pm → Ex → C: число строк по количеству подходящих курсов
+{0: 8775, 1: 118}
+ответы  студенты
+course_id                  
+C_947149      107         2
+C_2033958       7         1
+C_2199449       3         1
+C_949542        1         1
+```</p><h2>EdNet-KT4 · реконструкция правильности из действий интерфейса</h2><p>Берём первые 80 полностью извлечённых пользовательских CSV из начала официального архива (или все, если их меньше). Вопрос обозначен q, блок вопросов — b. Последний respond для вопроса до submit задаёт отправленный вариант. Проверяем принадлежность вопроса блоку по questions.csv и сравниваем с correct_answer. Неполные циклы пропускаем. Признаки событий respond не содержат выбранной буквы. Все вопросы одного submit оцениваются одновременно. part — часть теста TOEIC, курс в этом файле не указан. [Описание событий и справочников](https://github.com/riiid/ednet)</p><p>```text
+Справочник вопросов · 13,169 строк × 7 полей
+question_id bundle_id explanation_id correct_answer  part         tags    deployed_at
+0          q1        b1             e1              b     1  1;2;179;181  1558093217098
+1          q2        b2             e2              a     1     15;2;182  1558093219720
+Пропуски по полям: {&#x27;question_id&#x27;: 0, &#x27;bundle_id&#x27;: 0, &#x27;explanation_id&#x27;: 0, &#x27;correct_answer&#x27;: 0, &#x27;part&#x27;: 0, &#x27;tags&#x27;: 0, &#x27;deployed_at&#x27;: 0}
+EdNet · журнал действий · 31,203 строк × 8 полей
+timestamp action_type item_id  cursor_time   source user_answer platform  user_id
+0  1552454260435       enter   e2575          NaN  my_note         NaN   mobile  u533092
+1  1552454264737        quit   e2575          NaN  my_note         NaN   mobile  u533092
+Пропуски по полям: {&#x27;timestamp&#x27;: 0, &#x27;action_type&#x27;: 0, &#x27;item_id&#x27;: 0, &#x27;cursor_time&#x27;: 20614, &#x27;source&#x27;: 5, &#x27;user_answer&#x27;: 25108, &#x27;platform&#x27;: 5, &#x27;user_id&#x27;: 0}
+timestamp        action_type item_id  cursor_time     source user_answer platform  user_id
+0     1552454260435              enter   e2575          NaN    my_note         NaN   mobile  u533092
+1     1552454264737               quit   e2575          NaN    my_note         NaN   mobile  u533092
+7     1552470381262            respond   q4672          NaN  diagnosis           b   mobile  u533092
+9     1552470393698             submit   b3204          NaN  diagnosis         NaN   mobile  u533092
+14    1552470428551         play_audio   b5627          0.0  diagnosis         NaN   mobile  u533092
+15    1552470450812        pause_audio   b5627      23013.0  diagnosis         NaN   mobile  u533092
+63    1566042422200                pay    p141          NaN        NaN         NaN      NaN    u5901
+769   1571720939336       erase_choice     q44          NaN     sprint           a   mobile  u763609
+```</p><h2>MoocRadar · что сохраняется после предобработки</h2><p>В исходной работе 14 226 студентов, 2 513 упражнений и 5 600 понятий. Здесь читаем производную версию для Explainable Few-shot KT. Одна строка recordings.jsonl — студент с параллельными списками упражнений и результатов. Позиция в списке — единственный доступный порядок. Дата, идентификатор курса, номер фактической попытки и клики в этой версии отсутствуют. По exercise_id доступны текст и список понятий. Инвентарь ID после перекодировки нужно сверять отдельно. [Исходный проект](https://github.com/THU-KEG/MOOC-Radar) · [Версия для EDA](https://github.com/LeavesLi1015/Explainable-Few-shot-Knowledge-Tracing/tree/main/datasets/moderate/MOOCRadar)</p><p>```text
+MoocRadar · последовательности · 14,224 строк × 3 полей
+student_id                                                         exercises_logs                                                            is_corrects
+0           1  [5222, 5223, 5224, 5225, 5226, 5229, 5231, 5232, 5233, 5234, 5235,...  [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1,...
+1           2  [0, 10, 20, 30, 40, 44, 45, 47, 49, 51, 53, 54, 60, 61, 62, 67, 68...  [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0,...
+Пропуски по полям: {&#x27;student_id&#x27;: 0, &#x27;exercises_logs&#x27;: 0, &#x27;is_corrects&#x27;: 0}
+MoocRadar · карточки упражнений · 9,381 строк × 4 полей
+exercise_id                                                          exercise_desc skill_ids     skill_desc
+0            0  第一章作业\n“经济发展有其内在的逻辑，一旦违背其内在逻辑，经济就要出大问题。改革开放以来的三十多年，中国经济发展的逻辑是投资驱动、...    [0, 1]  [经济发展逻辑, 逻辑学]
+1            1    第一章作业\n“逻辑”一词其语源最初来自：\n&#x27;A&#x27;: &#x27;英语&#x27;, &#x27;B&#x27;: &#x27;法语&#x27;, &#x27;C&#x27;: &#x27;拉丁语&#x27;, &#x27;D&#x27;: &#x27;希腊语&#x27;    [2, 3]      [希腊语, 逻辑]
+Пропуски по полям: {&#x27;exercise_id&#x27;: 0, &#x27;exercise_desc&#x27;: 0, &#x27;skill_ids&#x27;: 0, &#x27;skill_desc&#x27;: 0}
+```</p><h2>Eedi · бинарный ответ и время лежат в разных таблицах</h2><p>Соединяем ответы с метаданными по AnswerId, сохраняя только кратность один к одному. IsCorrect даёт таргет. AnswerValue — выбранная опция, CorrectAnswer — ключ. Они доступны для аудита и не участвуют в прогнозе. QuestionId ведёт к предметной иерархии. GroupId — группа, QuizId — тест, SchemeOfWorkId — учебная программа с пропусками. Дату с одинаковым временем у нескольких ответов трактуем как блок с неизвестным внутренним порядком. [Описание авторов](https://arxiv.org/abs/2007.12061) · [Платформа](https://www.eedi.com/data-and-competitions)</p><p>```text
+Eedi · ответы train · 1,382,727 строк × 6 полей
+QuestionId  UserId  AnswerId  IsCorrect  CorrectAnswer  AnswerValue
+0         898    2111    280203          1              2            2
+1         767    3062     55638          1              3            3
+Пропуски по полям: {&#x27;QuestionId&#x27;: 0, &#x27;UserId&#x27;: 0, &#x27;AnswerId&#x27;: 0, &#x27;IsCorrect&#x27;: 0, &#x27;CorrectAnswer&#x27;: 0, &#x27;AnswerValue&#x27;: 0}
+Eedi · метаданные отправки · 1,508,917 строк × 6 полей
+AnswerId             DateAnswered  Confidence  GroupId  QuizId  SchemeOfWorkId
+0   1451945  2019-10-30 14:34:00.000         NaN        4      32         52562.0
+1     45325  2020-01-06 18:53:00.000        75.0      185      66         52562.0
+Пропуски по полям: {&#x27;AnswerId&#x27;: 0, &#x27;DateAnswered&#x27;: 0, &#x27;Confidence&#x27;: 1125821, &#x27;GroupId&#x27;: 0, &#x27;QuizId&#x27;: 0, &#x27;SchemeOfWorkId&#x27;: 143461}
+Eedi · метаданные вопроса · 948 строк × 2 полей
+QuestionId         SubjectId
+0         684  [3, 71, 98, 209]
+1          87  [3, 71, 98, 209]
+Пропуски по полям: {&#x27;QuestionId&#x27;: 0, &#x27;SubjectId&#x27;: 0}
+Пользователей и вопросов во всём train: 4918 948
+Доля совпадений IsCorrect с проверкой по ключу: 1.0
+```</p><h2>ASSISTments 2009–10 · вопрос может занимать несколько строк</h2><p>Одна исходная строка связывает взаимодействие с навыком. При повторяющемся order_id проверяем согласованность ученика, задания и метки и учитываем попытку один раз. original отделяет основные задачи от вспомогательных шагов. correct — правильность первой попытки по правилам платформы; first_action различает действие при первом обращении. Для контрольного эксперимента берём основные задачи с первым действием «ответ» (0), исключая метки, в которых подсказка сама определяет неуспех. hint_count и ms_first_response — агрегаты по текущей записи, до ответа их не подаём. Класс и назначение известны, идентификатор курса и часы каждой подсказки отсутствуют. [Поля релиза](https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data/skill-builder-data-2009-2010) · [Проверяемый CSV](https://github.com/CAHLR/pyBKT-examples/tree/master/data)</p><p>```text
+ASSISTments · skill-builder · 525,534 строк × 30 полей
+order_id  assignment_id  user_id  assistment_id  problem_id  original  correct  attempt_count  ms_first_response tutor_mode answer_type  sequence_id  student_class_id  position            type  base_sequence_id  skill_id       skill_name  teacher_id  school_id  hint_count  hint_total  overlap_time  template_id  answer_id answer_text  first_action  bottom_hint  opportunity  opportunity_original
+0  33022537         277618    64525          33139       51424         1        1              1              32454      tutor     algebra         5948             13241       126  MasterySection              5948       1.0  Box and Whisker       22763         73           0           3         32454        30799        NaN          26             0          NaN            1                   1.0
+1  33022709         277618    64525          33150       51435         1        1              1               4922      tutor     algebra         5948             13241       126  MasterySection              5948       1.0  Box and Whisker       22763         73           0           3          4922        30799        NaN          55             0          NaN            2                   2.0
+Пропуски по полям: {&#x27;order_id&#x27;: 0, &#x27;assignment_id&#x27;: 0, &#x27;user_id&#x27;: 0, &#x27;assistment_id&#x27;: 0, &#x27;problem_id&#x27;: 0, &#x27;original&#x27;: 0, &#x27;correct&#x27;: 0, &#x27;attempt_count&#x27;: 0, &#x27;ms_first_response&#x27;: 0, &#x27;tutor_mode&#x27;: 0, &#x27;answer_type&#x27;: 0, &#x27;sequence_id&#x27;: 0, &#x27;student_class_id&#x27;: 0, &#x27;position&#x27;: 0, &#x27;type&#x27;: 0, &#x27;base_sequence_id&#x27;: 0, &#x27;skill_id&#x27;: 66326, &#x27;skill_name&#x27;: 78690, &#x27;teacher_id&#x27;: 0, &#x27;school_id&#x27;: 0, &#x27;hint_count&#x27;: 0, &#x27;hint_total&#x27;: 0, &#x27;overlap_time&#x27;: 0, &#x27;template_id&#x27;: 0, &#x27;answer_id&#x27;: 476856, &#x27;answer_text&#x27;: 94784, &#x27;first_action&#x27;: 0, &#x27;bottom_hint&#x27;: 445627, &#x27;opportunity&#x27;: 0, &#x27;opportunity_original&#x27;: 76314}
+Строк в когорте / уникальных взаимодействий: 17311 14641
+```</p><h2>Cognitive Tutor · правильность первого шага решения</h2><p>Файл ct.csv из pyBKT описывает шаги задач. Идентификатор единицы оценивания составляем из иерархии, имени задачи и шага. Correct First Attempt — правильность первого действия по правилам тьютора; даже при верном конечном решении метка может быть 0. В составе истории доступны счётчики подсказок и ошибок только после Step End Time. Момент прогноза — First Transaction Time. Problem View = 1 ограничивает выбор первичным показом. Подсказка может быть первой транзакцией, поэтому таргет — приближение к «первому отправленному ответу». [Проверяемый файл](https://github.com/CAHLR/pyBKT-examples/tree/master/data) · [Словарь формата DataShop](https://pslcdatashop.web.cmu.edu/KDDCup/rules_data_format.jsp)</p><p>```text
+Cognitive Tutor · шаги · 16,857 строк × 20 полей
+Unnamed: 0   Row Anon Student Id                                  Problem Hierarchy Problem Name  Problem View                     Step Name        Step Start Time First Transaction Time Correct Transaction Time          Step End Time  Step Duration (sec)  Correct Step Duration (sec)  Error Step Duration (sec)  Correct First Attempt  Incorrects  Hints  Corrects          KC(Default)  Opportunity(Default)
+0        1576  1927           745Yh  Unit RATIO-PROPORTION, Section RATIO-PROPORTION-2   RATIO2-001             1  SimplifiedNumeratorQuantity1  2006-11-14 10:18:00.0  2006-11-14 10:18:05.0    2006-11-14 10:18:05.0  2006-11-14 10:18:05.0                  5.0                          5.0                        NaN                      1           0      0         1  Calculate unit rate                     1
+1        1580  1931           745Yh  Unit RATIO-PROPORTION, Section RATIO-PROPORTION-2   RATIO2-001             1  SimplifiedNumeratorQuantity2  2006-11-14 10:18:11.0  2006-11-14 10:18:17.0    2006-11-14 10:18:34.0  2006-11-14 10:18:34.0                 23.0                          NaN                       23.0                      0           1      0         1  Calculate unit rate                     2
+Пропуски по полям: {&#x27;Unnamed: 0&#x27;: 0, &#x27;Row&#x27;: 0, &#x27;Anon Student Id&#x27;: 0, &#x27;Problem Hierarchy&#x27;: 0, &#x27;Problem Name&#x27;: 0, &#x27;Problem View&#x27;: 0, &#x27;Step Name&#x27;: 0, &#x27;Step Start Time&#x27;: 6, &#x27;First Transaction Time&#x27;: 0, &#x27;Correct Transaction Time&#x27;: 146, &#x27;Step End Time&#x27;: 0, &#x27;Step Duration (sec)&#x27;: 6, &#x27;Correct Step Duration (sec)&#x27;: 6420, &#x27;Error Step Duration (sec)&#x27;: 10443, &#x27;Correct First Attempt&#x27;: 0, &#x27;Incorrects&#x27;: 0, &#x27;Hints&#x27;: 0, &#x27;Corrects&#x27;: 0, &#x27;KC(Default)&#x27;: 0, &#x27;Opportunity(Default)&#x27;: 0}
+```</p><h2>Итог исследования</h2><p>Хорошо откалиброванный скоринг даёт примерно столько верных ответов, сколько обещает вероятность. На MOOCCubeX для 10 196 прогнозов ансамбля по отправкам в диапазоне 70–80% средний прогноз составил 78,2%, а верных ответов оказалось 85,7%. Модель недооценила эту группу на 7,5 процентного пункта.</p><p>По всем попыткам MOOCCubeX средний абсолютный разрыв по десяти диапазонам вероятности (ECE) равен 2,41 п.п. Но перенос между курсами заметно меняет калибровку. На C_735164 модель в среднем занижает вероятность на 12,94 п.п., а на C_735342 завышает на 16,12 п.п. Поэтому при применении на новом курсе особенно важно проверить прогнозы на реальных ответах именно этого курса.</p><p>На EdNet регрессия дала ECE 1,08 п.п., ансамбль Perseus по отправкам — 2,35 п.п. По log loss порядок обратный: 0,6428 и 0,6414 соответственно. Эти метрики отвечают на разные вопросы. Log loss оценивает вероятностный прогноз каждой попытки, ECE сопоставляет средний прогноз с долей верных ответов внутри диапазонов.</p><p>На ASSISTments история подсказок немного улучшила log loss. У модели с подсказками ECE равен 2,34 п.п. при истории до 20 взаимодействий и 0,84 п.п. при более длинной истории. На ITAP простая модель по заданию дала ECE 4,86 п.п. по 679 попыткам. Малый размер выборки ограничивает точность оценки по отдельным диапазонам. Число событий означает разные вещи на разных платформах.</p><p>Итог. Скоринг проверен на четырёх источниках. Perseus применим к образовательным событиям, но устойчивого преимущества от добавления всех типов событий мы не нашли. Самый последовательный выигрыш от дополнительного признака дала история подсказок на ASSISTments. Сравнения основаны на отложенных ответах. Для моделей с тремя запусками здесь оценена средняя вероятность трёх моделей, поэтому числа немного отличаются от средних потерь отдельных запусков.</p><p>Файл scoring_final.ipynb пересчитывает таблицы из scoring_report_data.zip. Файл scoring_final.html открывается без запуска кода. В scoring_metrics.csv собраны метрики в целом и по группам. В scoring_calibration.csv для каждого диапазона указаны число студентов и попыток, средний прогноз и доля верных. Номер диапазона 7 обозначает вероятности от 70% включительно до 80%. Первичное обучение и обработка сырых журналов остаются в отдельных экспериментальных ноутбуках. Итоговый пересчёт проверен в локальном Python с отдельным рабочим каталогом.</p></main></html>

@@ -1,0 +1,15 @@
+{
+  "test_targets": 7111,
+  "test_students": 43,
+  "logloss": {
+    "submit_only": 0.6311204543570056,
+    "heterogeneous": 0.637949898898938,
+    "logistic_base": 0.6151868961492881
+  },
+  "heterogeneous_minus_submit_only": 0.006829444541932509,
+  "student_bootstrap_95": [
+    0.0014578272127411336,
+    0.010462558471564836
+  ],
+  "better_for_heterogeneous": false
+}

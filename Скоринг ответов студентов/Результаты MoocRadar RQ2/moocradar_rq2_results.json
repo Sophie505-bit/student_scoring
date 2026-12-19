@@ -1,0 +1,552 @@
+{
+  "problem_sha256": "DF343915A7021169D462871EEA514B504B247F6145065971FA0F4DBB295DCCD1",
+  "sequence_sha256": "B3C9DADDA6A60FB720EF48CA2E639CAE9C33A47708C31B0C1F54361B6C0E31A4",
+  "selection": {
+    "first_attempt_targets": 896879,
+    "excluded_short_history": 215842,
+    "excluded_no_other_course_before_target": 663381,
+    "excluded_invalid_or_repeat_target": 2054,
+    "selected_targets": 17656,
+    "selected_users": 326
+  },
+  "train_global_correct_rate": 0.78054529739923,
+  "metrics_on_same_test_targets": {
+    "task_prior": {
+      "logloss": 0.5213005854717137,
+      "brier": 0.17587716698541223,
+      "auc": 0.7781082862329957
+    },
+    "same": {
+      "logloss": 0.4646268532653881,
+      "brier": 0.15273197933996835,
+      "auc": 0.830800833573184
+    },
+    "all": {
+      "logloss": 0.45774909203113573,
+      "brier": 0.14941321966301171,
+      "auc": 0.8326911398650721
+    }
+  },
+  "paired_contrast": {
+    "delta_all_minus_same_logloss": -0.006877761234252436,
+    "user_bootstrap_95pct": [
+      -0.016018365355112547,
+      0.0008333912128353367
+    ],
+    "test_users": 82,
+    "test_targets": 4929,
+    "train_users": 244,
+    "train_targets": 12727,
+    "courses_with_20_test_targets": {
+      "C_696724": {
+        "n": 194,
+        "same_logloss": 0.6929267971396883,
+        "all_logloss": 0.6599776542952099
+      },
+      "C_696922": {
+        "n": 51,
+        "same_logloss": 0.45592160908600043,
+        "all_logloss": 0.46017418415159794
+      },
+      "C_697360": {
+        "n": 59,
+        "same_logloss": 0.6761967149696945,
+        "all_logloss": 0.6853871825574526
+      },
+      "C_697821": {
+        "n": 1990,
+        "same_logloss": 0.48716648996881634,
+        "all_logloss": 0.4860544251201173
+      },
+      "C_746997": {
+        "n": 509,
+        "same_logloss": 0.7384066895098331,
+        "all_logloss": 0.6905388773952595
+      },
+      "C_770738": {
+        "n": 2121,
+        "same_logloss": 0.34963379583661214,
+        "all_logloss": 0.3494870115392131
+      }
+    },
+    "macro_logloss_on_courses_with_20_test_targets": {
+      "same": 0.5667086827517741,
+      "all": 0.5552698891764751
+    }
+  },
+  "protocol": {
+    "split": "25% users test; seed 42",
+    "history": "strictly earlier timestamps",
+    "target": "first attempt, attempts=1 and first user-problem occurrence",
+    "eligibility": ">=20 prior valid answers and >=1 prior answer in other course",
+    "task_prior": "smoothed train-only; leave-one-out task and global rates for training rows",
+    "same": "task prior + target course + prior same-course summary",
+    "all": "same features + prior other-course summary"
+  },
+  "sample_user_dictionary": {
+    "U_10205902": [
+      [
+        "2020-09-30 10:11:34",
+        1,
+        [
+          {
+            "time": "2020-06-02 09:12:12",
+            "problem_id": "Pm_979957",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-02 09:37:08",
+            "problem_id": "Pm_979959",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 09:32:23",
+            "problem_id": "Pm_979963",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 09:34:52",
+            "problem_id": "Pm_979964",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 10:06:13",
+            "problem_id": "Pm_979967",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 10:07:11",
+            "problem_id": "Pm_1213156",
+            "course_id": "C_770738",
+            "target": 0
+          },
+          {
+            "time": "2020-06-03 10:32:45",
+            "problem_id": "Pm_979968",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 10:52:58",
+            "problem_id": "Pm_979969",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 11:29:00",
+            "problem_id": "Pm_1213284",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 11:30:18",
+            "problem_id": "Pm_1213286",
+            "course_id": "C_770738",
+            "target": 0
+          },
+          {
+            "time": "2020-06-03 11:31:27",
+            "problem_id": "Pm_1213287",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 11:37:01",
+            "problem_id": "Pm_1213292",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 11:38:05",
+            "problem_id": "Pm_1213298",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 11:38:23",
+            "problem_id": "Pm_1213299",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 15:31:09",
+            "problem_id": "Pm_1213423",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-03 15:31:15",
+            "problem_id": "Pm_1213424",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-05 15:08:04",
+            "problem_id": "Pm_1213425",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-05 15:08:10",
+            "problem_id": "Pm_1213426",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-05 15:08:14",
+            "problem_id": "Pm_1213427",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-05 16:34:38",
+            "problem_id": "Pm_1213428",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-05 16:34:49",
+            "problem_id": "Pm_1213429",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 16:09:46",
+            "problem_id": "Pm_1213448",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 16:09:52",
+            "problem_id": "Pm_1213449",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 16:39:54",
+            "problem_id": "Pm_1213450",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 16:40:04",
+            "problem_id": "Pm_1213451",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 16:40:16",
+            "problem_id": "Pm_1213452",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 17:14:15",
+            "problem_id": "Pm_1213453",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 17:14:18",
+            "problem_id": "Pm_1213454",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 17:14:33",
+            "problem_id": "Pm_1213455",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 17:39:59",
+            "problem_id": "Pm_1213460",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-07 17:40:04",
+            "problem_id": "Pm_1213461",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-08 15:23:23",
+            "problem_id": "Pm_1213485",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-08 15:23:28",
+            "problem_id": "Pm_1213486",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-08 15:44:40",
+            "problem_id": "Pm_1213487",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-17 09:58:54",
+            "problem_id": "Pm_1213490",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-17 15:04:13",
+            "problem_id": "Pm_1213597",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-17 15:04:31",
+            "problem_id": "Pm_1213598",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-17 15:08:32",
+            "problem_id": "Pm_1213601",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-20 14:47:40",
+            "problem_id": "Pm_1213611",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-20 14:47:47",
+            "problem_id": "Pm_1213612",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-20 14:47:57",
+            "problem_id": "Pm_1213613",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-20 15:44:28",
+            "problem_id": "Pm_1213628",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-20 15:44:33",
+            "problem_id": "Pm_1213629",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-20 15:44:41",
+            "problem_id": "Pm_1213631",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-20 15:44:53",
+            "problem_id": "Pm_1213632",
+            "course_id": "C_770738",
+            "target": 0
+          },
+          {
+            "time": "2020-06-27 09:53:54",
+            "problem_id": "Pm_1213640",
+            "course_id": "C_770738",
+            "target": 0
+          },
+          {
+            "time": "2020-06-27 09:54:05",
+            "problem_id": "Pm_1213641",
+            "course_id": "C_770738",
+            "target": 0
+          },
+          {
+            "time": "2020-06-27 10:41:37",
+            "problem_id": "Pm_1213685",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-27 10:41:41",
+            "problem_id": "Pm_1213686",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-27 11:03:55",
+            "problem_id": "Pm_1213687",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-27 11:09:00",
+            "problem_id": "Pm_1213695",
+            "course_id": "C_770738",
+            "target": 0
+          },
+          {
+            "time": "2020-06-27 11:10:51",
+            "problem_id": "Pm_1213696",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-27 11:16:06",
+            "problem_id": "Pm_1213699",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-27 11:16:14",
+            "problem_id": "Pm_1213700",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-06-27 11:21:38",
+            "problem_id": "Pm_1213698",
+            "course_id": "C_770738",
+            "target": 0
+          },
+          {
+            "time": "2020-06-27 11:25:51",
+            "problem_id": "Pm_1213701",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-19 14:54:06",
+            "problem_id": "Pm_1213722",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-19 14:54:10",
+            "problem_id": "Pm_1213723",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-19 15:05:02",
+            "problem_id": "Pm_1213724",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-19 15:20:32",
+            "problem_id": "Pm_1213726",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-19 15:44:59",
+            "problem_id": "Pm_1213728",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-19 15:45:02",
+            "problem_id": "Pm_1213729",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 10:42:26",
+            "problem_id": "Pm_1213730",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 10:42:34",
+            "problem_id": "Pm_1213731",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 11:10:58",
+            "problem_id": "Pm_1215187",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 11:11:13",
+            "problem_id": "Pm_1215188",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 11:34:06",
+            "problem_id": "Pm_1215189",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 15:52:59",
+            "problem_id": "Pm_1215190",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 15:53:57",
+            "problem_id": "Pm_1215191",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 16:26:00",
+            "problem_id": "Pm_1215192",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 16:34:48",
+            "problem_id": "Pm_1215196",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 16:34:55",
+            "problem_id": "Pm_1215197",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 16:35:07",
+            "problem_id": "Pm_1215198",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 16:37:16",
+            "problem_id": "Pm_1215200",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-07-20 16:38:40",
+            "problem_id": "Pm_1215206",
+            "course_id": "C_770738",
+            "target": 1
+          },
+          {
+            "time": "2020-08-13 17:29:08",
+            "problem_id": "Pm_1215235",
+            "course_id": "C_770738",
+            "target": 1
+          }
+        ]
+      ]
+    ]
+  }
+}

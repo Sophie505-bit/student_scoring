@@ -1,0 +1,76 @@
+{
+  "response_rows": 28088,
+  "metadata_rows": 747,
+  "metadata_unique_items": 747,
+  "metadata_duplicate_item_ids": 0,
+  "metadata_items_without_responses": 20,
+  "response_rows_without_metadata_by_status": {},
+  "response_rows_nonnumeric_score_by_status": {},
+  "status_with_score_equal_full": {
+    "ACCEPTED": 23034
+  },
+  "status_with_score_less_than_full": {
+    "WRONG_ANSWER": 3924,
+    "PARTIAL_ACCEPTED": 770,
+    "NO_ANSWER": 260,
+    "MULTIPLE_ERROR": 100
+  },
+  "status_with_score_greater_than_full": {},
+  "response_full_score_counts": {
+    "2": 6823,
+    "6": 332,
+    "4": 1083,
+    "1": 17511,
+    "8": 217,
+    "3": 1776,
+    "12": 35,
+    "15": 70,
+    "10": 40,
+    "5": 201
+  },
+  "metadata_knowledge_point_count_per_item": {
+    "1": 658,
+    "2": 86,
+    "3": 2,
+    "5": 1
+  },
+  "metadata_unique_knowledge_points": 82,
+  "metadata_invalid_knowledge_lists": 0,
+  "examples": {
+    "ACCEPTED:equal": {
+      "problem_set_problem_id": "1394628404399374336",
+      "score": "2",
+      "full_score": "2",
+      "problem_type": "2",
+      "knowledge_id": "['1336283647466618880']"
+    },
+    "WRONG_ANSWER:less": {
+      "problem_set_problem_id": "1394628443070943232",
+      "score": "0",
+      "full_score": "2",
+      "problem_type": "2",
+      "knowledge_id": "['1336283647466618880']"
+    },
+    "PARTIAL_ACCEPTED:less": {
+      "problem_set_problem_id": "1394630683831717888",
+      "score": "4",
+      "full_score": "6",
+      "problem_type": "4",
+      "knowledge_id": "['1139561792771153920']"
+    },
+    "NO_ANSWER:less": {
+      "problem_set_problem_id": "1421678163355594756",
+      "score": "0",
+      "full_score": "2",
+      "problem_type": "2",
+      "knowledge_id": "['1139561885909868544']"
+    },
+    "MULTIPLE_ERROR:less": {
+      "problem_set_problem_id": "1470651812818858005",
+      "score": "0",
+      "full_score": "5",
+      "problem_type": "4",
+      "knowledge_id": "['1245020852526661632']"
+    }
+  }
+}

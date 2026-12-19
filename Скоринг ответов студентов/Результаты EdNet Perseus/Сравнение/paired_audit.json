@@ -1,0 +1,50 @@
+{
+  "test_targets": 7111,
+  "test_students": 43,
+  "metrics": {
+    "gru": {
+      "logloss": 0.6149652381784833,
+      "brier": 0.21291490496833335,
+      "auc": 0.6578540013012362
+    },
+    "perseus_bert": {
+      "logloss": 0.6131063814928748,
+      "brier": 0.21204377762244062,
+      "auc": 0.6640519626978963
+    },
+    "logistic_base": {
+      "logloss": 0.6151868961492881,
+      "brier": 0.21312693312375253,
+      "auc": 0.6602296248102364
+    },
+    "prior_two_stream_gru": {
+      "logloss": 0.6311204543570056,
+      "brier": 0.2202228957162502,
+      "auc": 0.6163600086749078
+    }
+  },
+  "comparisons": {
+    "perseus_bert_minus_gru": {
+      "delta_logloss": -0.0018588566856085273,
+      "student_bootstrap_95": [
+        -0.010976853872696226,
+        0.0056385798723112375
+      ]
+    },
+    "perseus_bert_minus_logistic_base": {
+      "delta_logloss": -0.002080514656413351,
+      "student_bootstrap_95": [
+        -0.0102983718825481,
+        0.004019492624329555
+      ]
+    },
+    "gru_minus_logistic_base": {
+      "delta_logloss": -0.00022165797080482495,
+      "student_bootstrap_95": [
+        -0.003589586893786134,
+        0.003041648817871899
+      ]
+    }
+  },
+  "aligned_to_prior_ednet_targets": true
+}

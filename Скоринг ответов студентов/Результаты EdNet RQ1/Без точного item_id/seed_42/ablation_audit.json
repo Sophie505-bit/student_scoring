@@ -1,0 +1,25 @@
+{
+  "test_students": 43,
+  "test_targets": 7111,
+  "logloss": {
+    "submit_only": 0.6311204543570056,
+    "with_item_id": 0.637949898898938,
+    "without_item_id": 0.6313540256673165
+  },
+  "comparisons": {
+    "without_item_id_minus_submit_only": {
+      "delta": 0.00023357131031082415,
+      "interval_95": [
+        -0.003948359069028349,
+        0.00281922626526651
+      ]
+    },
+    "with_item_id_minus_without_item_id": {
+      "delta": 0.006595873231621685,
+      "interval_95": [
+        0.002879957542459142,
+        0.009775535603761211
+      ]
+    }
+  }
+}

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="480" viewBox="0 0 900 480">
+<rect width="100%" height="100%" fill="white"/>
+<text x="450" y="29" text-anchor="middle" font-family="Arial" font-size="20" font-weight="bold">MoocRadar: GRU и простая модель с порядком ответов</text>
+<line x1="95" y1="370.7" x2="845" y2="370.7" stroke="#dde3ea"/>
+<text x="83" y="375.7" text-anchor="end" font-family="Arial" font-size="14">0.40</text>
+<line x1="95" y1="322.1" x2="845" y2="322.1" stroke="#dde3ea"/>
+<text x="83" y="327.1" text-anchor="end" font-family="Arial" font-size="14">0.41</text>
+<line x1="95" y1="273.6" x2="845" y2="273.6" stroke="#dde3ea"/>
+<text x="83" y="278.6" text-anchor="end" font-family="Arial" font-size="14">0.42</text>
+<line x1="95" y1="225.0" x2="845" y2="225.0" stroke="#dde3ea"/>
+<text x="83" y="230.0" text-anchor="end" font-family="Arial" font-size="14">0.43</text>
+<line x1="95" y1="176.4" x2="845" y2="176.4" stroke="#dde3ea"/>
+<text x="83" y="181.4" text-anchor="end" font-family="Arial" font-size="14">0.44</text>
+<line x1="95" y1="127.9" x2="845" y2="127.9" stroke="#dde3ea"/>
+<text x="83" y="132.9" text-anchor="end" font-family="Arial" font-size="14">0.45</text>
+<line x1="95" y1="79.3" x2="845" y2="79.3" stroke="#dde3ea"/>
+<text x="83" y="84.3" text-anchor="end" font-family="Arial" font-size="14">0.46</text>
+<line x1="95" y1="55" x2="95" y2="395" stroke="#333"/>
+<line x1="95" y1="395" x2="845" y2="395" stroke="#333"/>
+<text x="28" y="245" transform="rotate(-90 28 245)" font-family="Arial" font-size="15">Logloss (меньше лучше)</text>
+<text x="450" y="450" text-anchor="middle" font-family="Arial" font-size="15">Разбиение по студентам</text>
+<text x="95.0" y="422" text-anchor="middle" font-family="Arial" font-size="14">42</text>
+<text x="282.5" y="422" text-anchor="middle" font-family="Arial" font-size="14">43</text>
+<text x="470.0" y="422" text-anchor="middle" font-family="Arial" font-size="14">44</text>
+<text x="657.5" y="422" text-anchor="middle" font-family="Arial" font-size="14">45</text>
+<text x="845.0" y="422" text-anchor="middle" font-family="Arial" font-size="14">46</text>
+<polyline points="95.0,104.2 282.5,285.1 470.0,341.0 657.5,139.9 845.0,226.6" fill="none" stroke="#1765ae" stroke-width="3"/>
+<circle cx="95.0" cy="104.2" r="5" fill="#1765ae"/>
+<circle cx="282.5" cy="285.1" r="5" fill="#1765ae"/>
+<circle cx="470.0" cy="341.0" r="5" fill="#1765ae"/>
+<circle cx="657.5" cy="139.9" r="5" fill="#1765ae"/>
+<circle cx="845.0" cy="226.6" r="5" fill="#1765ae"/>
+<line x1="110" y1="405" x2="140" y2="405" stroke="#1765ae" stroke-width="3"/>
+<text x="148" y="410" font-family="Arial" font-size="14">Порядок ответов, все курсы</text>
+<polyline points="95.0,90.4 282.5,296.5 470.0,346.6 657.5,118.2 845.0,227.3" fill="none" stroke="#d05727" stroke-width="3"/>
+<circle cx="95.0" cy="90.4" r="5" fill="#d05727"/>
+<circle cx="282.5" cy="296.5" r="5" fill="#d05727"/>
+<circle cx="470.0" cy="346.6" r="5" fill="#d05727"/>
+<circle cx="657.5" cy="118.2" r="5" fill="#d05727"/>
+<circle cx="845.0" cy="227.3" r="5" fill="#d05727"/>
+<line x1="470" y1="405" x2="500" y2="405" stroke="#d05727" stroke-width="3"/>
+<text x="508" y="410" font-family="Arial" font-size="14">GRU, все курсы</text>
+</svg>

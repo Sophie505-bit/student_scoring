@@ -1,0 +1,18 @@
+{
+  "seed": 43,
+  "students": 214,
+  "validation_students": 43,
+  "test_students": 43,
+  "inner_train_targets": 21138,
+  "validation_targets": 10434,
+  "outer_train_targets": 31572,
+  "test_targets": 3631,
+  "max_epoch": 10,
+  "batch": 512,
+  "hidden": 20,
+  "starts": [
+    0,
+    1
+  ],
+  "input_sha256": "6f58c8dc225e4cf8bd7ca3931b728ab66fdc806998e733b0e1096f2a37a4b1ad"
+}

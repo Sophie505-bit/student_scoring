@@ -1,0 +1,24 @@
+{
+  "no_ties": {
+    "targets": 5917,
+    "students": 42,
+    "gru_logloss": 0.6158184138566851,
+    "perseus_logloss": 0.6147767255796389,
+    "perseus_minus_gru": -0.0010416882770461593,
+    "student_bootstrap_95": [
+      -0.011381227106633855,
+      0.00666792046345976
+    ]
+  },
+  "has_ties": {
+    "targets": 1194,
+    "students": 31,
+    "gru_logloss": 0.6107372310696725,
+    "perseus_logloss": 0.6048288053108114,
+    "perseus_minus_gru": -0.00590842575886106,
+    "student_bootstrap_95": [
+      -0.012197658740835178,
+      0.0021153540303341764
+    ]
+  }
+}

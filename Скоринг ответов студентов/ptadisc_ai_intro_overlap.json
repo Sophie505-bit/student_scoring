@@ -1,0 +1,42 @@
+{
+  "course_a": "Artificial_intelligence",
+  "course_b": "Introduction_to_artificial_intelligence",
+  "rows": {
+    "Artificial_intelligence": 28088,
+    "Introduction_to_artificial_intelligence": 24879
+  },
+  "users": {
+    "Artificial_intelligence": 582,
+    "Introduction_to_artificial_intelligence": 740
+  },
+  "shared_users": 202,
+  "exact_shared_rows": 8004,
+  "rows_unique_to_course_a": 20084,
+  "rows_unique_to_course_b": 16875,
+  "shared_submission_ids": 950,
+  "rows_excluded_due_to_ambiguous_submission": {
+    "Artificial_intelligence": 8004,
+    "Introduction_to_artificial_intelligence": 8004
+  },
+  "submission_ids": {
+    "Artificial_intelligence": 2200,
+    "Introduction_to_artificial_intelligence": 2569
+  },
+  "shared_item_ids": 213,
+  "item_ids": {
+    "Artificial_intelligence": 727,
+    "Introduction_to_artificial_intelligence": 464
+  },
+  "shared_user_fraction_of_course_a": 0.3470790378006873,
+  "shared_user_fraction_of_course_b": 0.27297297297297296,
+  "users_with_unambiguous_submissions_in_both_courses": 0,
+  "shared_user_breakdown_after_excluding_common_submissions": {
+    "unique_to_a_only": 0,
+    "unique_to_b_only": 54,
+    "no_unique_submissions": 148
+  },
+  "clean_shared_users_with_at_least_21_combined_submissions": 0,
+  "max_clean_combined_submissions_for_shared_user": 0,
+  "clean_target_counts": {},
+  "clean_example_after_20_prior_submissions_with_other_course": null
+}

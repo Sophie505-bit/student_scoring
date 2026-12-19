@@ -1,0 +1,180 @@
+{
+  "source": "C:\\Users\\User\\Downloads\\response_log.csv",
+  "columns": [
+    "submission_id",
+    "user_id",
+    "create_at",
+    "problem_type",
+    "score",
+    "problem_set_id",
+    "problem_set_problem_id",
+    "status"
+  ],
+  "rows": 28088,
+  "users": 582,
+  "items": 727,
+  "submission_ids": 2200,
+  "submission_ids_with_multiple_rows": 2168,
+  "rows_in_multiple_row_submissions": 28056,
+  "submission_size_rows": {
+    "min": 1,
+    "median": 10,
+    "max": 32
+  },
+  "submission_ids_with_multiple_users": 0,
+  "submission_ids_with_multiple_timestamps": 0,
+  "exact_duplicate_rows": 0,
+  "missing_by_field": {},
+  "invalid_time_rows": 0,
+  "status_counts": {
+    "ACCEPTED": 23034,
+    "WRONG_ANSWER": 3924,
+    "PARTIAL_ACCEPTED": 770,
+    "NO_ANSWER": 260,
+    "MULTIPLE_ERROR": 100
+  },
+  "problem_type_counts": {
+    "2": 15565,
+    "4": 4132,
+    "1": 7348,
+    "3": 1043
+  },
+  "score_counts": {
+    "2": 5721,
+    "0": 4284,
+    "4": 874,
+    "1": 15219,
+    "8": 107,
+    "3": 1396,
+    "6": 292,
+    "9": 15,
+    "7": 64,
+    "10": 5,
+    "5": 85,
+    "11": 6,
+    "12": 4,
+    "1.5": 13,
+    "13": 1,
+    "15": 2
+  },
+  "status_by_score": {
+    "ACCEPTED": {
+      "2": 5599,
+      "1": 14920,
+      "8": 104,
+      "3": 1291,
+      "4": 811,
+      "6": 241,
+      "5": 62,
+      "12": 4,
+      "15": 2
+    },
+    "WRONG_ANSWER": {
+      "0": 3924
+    },
+    "PARTIAL_ACCEPTED": {
+      "4": 63,
+      "2": 122,
+      "9": 15,
+      "7": 64,
+      "1": 299,
+      "10": 5,
+      "6": 51,
+      "5": 23,
+      "3": 105,
+      "11": 6,
+      "8": 3,
+      "1.5": 13,
+      "13": 1
+    },
+    "NO_ANSWER": {
+      "0": 260
+    },
+    "MULTIPLE_ERROR": {
+      "0": 100
+    }
+  },
+  "user_history_length": {
+    "min": 10,
+    "median": 40,
+    "max": 112,
+    "users_with_at_least_21_rows": 488
+  },
+  "user_submission_length": {
+    "min": 1,
+    "median": 3,
+    "max": 12,
+    "users_with_at_least_21_submissions": 0
+  },
+  "users_with_unsorted_source_time": 108,
+  "rows_with_same_user_and_time_as_another_row": 28056,
+  "user_timestamp_groups_with_multiple_submissions": 0,
+  "repeated_user_item_rows": 112,
+  "first_user_item_rows": 27976,
+  "rows_with_at_least_20_strict_earlier_rows": 13719,
+  "first_user_item_rows_with_at_least_20_strict_earlier_rows": 13607,
+  "first_user_item_rows_after_20_prior_rows_accepted_or_wrong": 12960,
+  "first_user_item_rows_after_20_prior_rows_by_status": {
+    "ACCEPTED": 11330,
+    "WRONG_ANSWER": 1630,
+    "PARTIAL_ACCEPTED": 546,
+    "MULTIPLE_ERROR": 89,
+    "NO_ANSWER": 12
+  },
+  "rows_with_at_least_20_strict_earlier_submissions": 0,
+  "first_user_item_rows_with_at_least_20_strict_earlier_submissions": 0,
+  "users_with_eligible_rows_after_20_submissions": 0,
+  "example": {
+    "user_id": "015aedca01092985feef587e91ff1f8ea271924e6d6a596b0eb7ac40b232d4a7",
+    "time": "2021-12-01 14:15:35",
+    "target": 1,
+    "target_item": "1465669524611715072",
+    "previous_events_count": 30,
+    "previous_events_first_3": [
+      {
+        "time": "2021-12-01 14:02:50",
+        "event_type": "response",
+        "item_id": "1465674438612144128",
+        "status": "ACCEPTED",
+        "score": "1"
+      },
+      {
+        "time": "2021-12-01 14:02:50",
+        "event_type": "response",
+        "item_id": "1465674438612144132",
+        "status": "ACCEPTED",
+        "score": "1"
+      },
+      {
+        "time": "2021-12-01 14:02:50",
+        "event_type": "response",
+        "item_id": "1465674438612144136",
+        "status": "ACCEPTED",
+        "score": "1"
+      }
+    ],
+    "previous_events_last_3": [
+      {
+        "time": "2021-12-01 14:02:50",
+        "event_type": "response",
+        "item_id": "1465691067386138624",
+        "status": "ACCEPTED",
+        "score": "1"
+      },
+      {
+        "time": "2021-12-01 14:02:50",
+        "event_type": "response",
+        "item_id": "1465691246329122816",
+        "status": "ACCEPTED",
+        "score": "1"
+      },
+      {
+        "time": "2021-12-01 14:02:50",
+        "event_type": "response",
+        "item_id": "1465691923767939072",
+        "status": "ACCEPTED",
+        "score": "1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,84 @@
+<!doctype html><html lang=ru><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Прогноз ответа студента</title>
+<style>body{font:17px/1.6 system-ui,sans-serif;margin:2em auto;padding:0 1.2em;max-width:70rem;color:#182934}h1,h2{line-height:1.2}pre{font:14px/1.5 monospace;background:#eef4f6;padding:1em;overflow:auto}summary{cursor:pointer;color:#145169}details{margin:.7em 0}</style><main><h1>ASSISTments · помогают ли сведения о прошлых подсказках прогнозировать первый ответ?</h1><p>Оцениваем первое встреченное взаимодействие студента с основной задачей, если первым действием был ответ. correct в таких строках означает правильность этого ответа. Одна запись источника связывает взаимодействие с навыком. Дубли одного order_id учитываем один раз.</p><p>Журнал упорядочен по order_id. Каждое предыдущее взаимодействие рассматриваем как завершённое. Источник хранит итоги по задачам, поэтому точное время отдельных подсказок и возможное перекрытие работы над задачами проверить нельзя. Число подсказок по текущей задаче в признаки не входит. Источник: https://sites.google.com/site/assistmentsdata/home/2009-2010-assistment-data</p><p>Обе модели знают задание, число прежних взаимодействий, начатых с ответа, и сглаженную долю правильных первых ответов в них. Вторая получает также среднее число подсказок на предыдущее взаимодействие со сглаживанием. Пять групп студентов по очереди откладываются для проверки. Отдельно оцениваем попытки с 20 и более предыдущими взаимодействиями. Парный интервал рассчитан бутстрэпом по студентам при фиксированных прогнозах.</p><details><summary>Показать код ячейки</summary><pre>import numpy as np
+import pandas as pd
+source=&quot;https://raw.githubusercontent.com/CAHLR/pyBKT-examples/fc592907f41dfa0e71742ed1d24f1f6df08e1ad1/data/as.csv&quot;
+cols=[&quot;user_id&quot;,&quot;order_id&quot;,&quot;problem_id&quot;,&quot;original&quot;,&quot;correct&quot;,&quot;first_action&quot;,&quot;hint_count&quot;]
+raw=pd.read_csv(source,encoding=&quot;latin1&quot;,usecols=cols)
+assert raw.notna().all().all()
+assert raw.groupby(&quot;order_id&quot;)[cols].nunique().max().max()==1
+e=raw.drop_duplicates(&quot;order_id&quot;).sort_values(&quot;order_id&quot;).copy()
+print(&quot;Строк источника, взаимодействий, студентов:&quot;,len(raw),len(e),e.user_id.nunique())
+print(e.head().to_string(index=False))
+e[&quot;answer&quot;]=e.first_action.eq(0).astype(int)
+e[&quot;successful&quot;]=e.answer*e.correct
+e[&quot;n&quot;]=e.groupby(&quot;user_id&quot;).cumcount()
+for field in [&quot;answer&quot;,&quot;successful&quot;,&quot;hint_count&quot;]:
+    e[&quot;prev_&quot;+field]=e.groupby(&quot;user_id&quot;)[field].cumsum()-e[field]
+first=~e.duplicated([&quot;user_id&quot;,&quot;problem_id&quot;])
+d=e[first &amp; e.original.eq(1) &amp; e.answer.eq(1)].copy()
+d[&quot;rate&quot;]=(1+d.prev_successful)/(2+d.prev_answer)
+d[&quot;experience&quot;]=np.log1p(d.prev_answer)
+d[&quot;hint_rate&quot;]=np.log1p(d.prev_hint_count/(1+d.n))
+print(&quot;Цели, студенты, задания, доля верных:&quot;,len(d),d.user_id.nunique(),d.problem_id.nunique(),d.correct.mean())</pre></details><pre>Строк источника, взаимодействий, студентов: 525534 346860 4217
+ order_id  user_id  problem_id  original  correct  hint_count  first_action
+ 20224085    73963       76429         0        0           0             0
+ 20224095    73963       76430         0        1           0             0
+ 20224113    73963       76431         0        1           0             0
+ 20224123    73963       76432         0        1           0             0
+ 20224142    73963       76433         0        0           2             0
+Цели, студенты, задания, доля верных: 245862 4126 17714 0.7252889832507667</pre><details><summary>Показать код ячейки</summary><pre>users=np.random.default_rng(42).permutation(sorted(d.user_id.unique()))
+d[&quot;fold&quot;]=d.user_id.map({u:i%5 for i,u in enumerate(users)})
+for fold in range(5):
+    test=d.fold.eq(fold)
+    train=d.loc[~test]
+    assert set(train.user_id).isdisjoint(d.loc[test,&quot;user_id&quot;])
+    # Словарь заданий строится только по студентам обучающей части.
+    # Одна поправка на каждое задание. Блочный метод Ньютона с L2.
+    vocab=pd.Index(train.problem_id.unique())
+    ids=vocab.get_indexer(train.problem_id)+1
+    held=vocab.get_indexer(d.loc[test,&quot;problem_id&quot;])+1
+    y=train.correct.to_numpy()
+    for name,cols in [(&quot;base&quot;,[&quot;rate&quot;,&quot;experience&quot;]),(&quot;hints&quot;,[&quot;rate&quot;,&quot;experience&quot;,&quot;hint_rate&quot;])]:
+        def design(g): return np.column_stack((np.ones(len(g)),g[cols].to_numpy()))
+        x=design(train)
+        w=np.zeros(x.shape[1]); b=np.zeros(len(vocab)+1)
+        penalty=np.r_[0.,np.ones(len(w)-1)]
+        for iteration in range(80):
+            z=x@w+b[ids]
+            p=np.exp(-np.logaddexp(0,-z))
+            err=p-y; v=p*(1-p)
+            gw=x.T@err+penalty*w
+            gb=np.bincount(ids,weights=err,minlength=len(b))+b
+            if max(abs(gw).max(),abs(gb).max())&lt;1e-5: break
+            h=1+np.bincount(ids,weights=v,minlength=len(b))
+            cross=np.stack([np.bincount(ids,weights=v*a,minlength=len(b)) for a in x.T])
+            dw=np.linalg.solve(x.T@(v[:,None]*x)+np.diag(penalty)-(cross/h)@cross.T,
+                               gw-cross@(gb/h))
+            db=(gb-cross.T@dw)/h
+            # Ограничение размера шага в логитах предотвращает расходимость.
+            step=min(1,3/max(1,np.abs(x@dw+db[ids]).max()))
+            w-=step*dw;b-=step*db
+        else: raise RuntimeError(&quot;Нет сходимости&quot;)
+        d.loc[test,name]=np.exp(-np.logaddexp(0,-(design(d.loc[test])@w+b[held])))
+assert np.isfinite(d[[&quot;base&quot;,&quot;hints&quot;]]).all().all()</pre></details><details><summary>Показать код ячейки</summary><pre>def compare(g):
+    y=g.correct.to_numpy()
+    losses=[]
+    for name in [&quot;base&quot;,&quot;hints&quot;]:
+        p=g[name].to_numpy().clip(1e-12,1-1e-12)
+        loss=-np.where(y,np.log(p),np.log1p(-p))
+        losses.append(loss)
+        print(name,&quot;log loss&quot;,round(loss.mean(),6),&quot;Brier&quot;,round(((p-y)**2).mean(),6))
+    diff=losses[1]-losses[0]
+    a=pd.Series(diff).groupby(g.user_id.to_numpy()).agg([&quot;sum&quot;,&quot;size&quot;]).to_numpy()
+    rng=np.random.default_rng(42)
+    draws=[a[rng.integers(len(a),size=len(a))].sum(axis=0) for _ in range(2000)]
+    sums,counts=np.array(draws).T
+    print(&quot;Попытки, студенты, разница и 95%-й интервал:&quot;,len(g),len(a),diff.mean(),np.quantile(sums/counts,[.025,.975]))
+compare(d)
+compare(d[d.n&gt;=20])
+d[[&quot;user_id&quot;,&quot;order_id&quot;,&quot;problem_id&quot;,&quot;correct&quot;,&quot;n&quot;,&quot;fold&quot;,&quot;base&quot;,&quot;hints&quot;]].to_csv(&quot;assistments_predictions.csv.gz&quot;,index=False)</pre></details><pre>base log loss 0.531201 Brier 0.17707
+hints log loss 0.53019 Brier 0.176662
+Попытки, студенты, разница и 95%-й интервал: 245862 4126 -0.00101155047679683 [-0.00129779 -0.00072837]
+base log loss 0.530871 Brier 0.177027
+hints log loss 0.529935 Brier 0.176663
+Попытки, студенты, разница и 95%-й интервал: 199021 2191 -0.0009360860558246521 [-0.00125433 -0.00064119]</pre></main></html>
