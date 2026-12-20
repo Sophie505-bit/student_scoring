@@ -1,0 +1,68 @@
+{
+  "counts": {
+    "targets": 155218,
+    "with_video": 155218,
+    "same_time_cross_type": 0,
+    "dropped_tied_video_groups": 2010
+  },
+  "students": 393,
+  "answer_steps": {
+    "median": 20.0,
+    "p90": 20.0,
+    "max": 20,
+    "at_least_20": 144279
+  },
+  "mixed_steps": {
+    "median": 40.0,
+    "p90": 40.0,
+    "max": 40
+  },
+  "answer_groups_with_multiple_quizzes": 134,
+  "video_groups_with_multiple_items": 1,
+  "shape": {
+    "kind_answer": [
+      155218,
+      40
+    ],
+    "kind_mixed": [
+      155218,
+      40
+    ],
+    "values_mixed": [
+      155218,
+      40,
+      6
+    ]
+  },
+  "example": {
+    "user": "U000077",
+    "offering": "O017",
+    "target_day": 14.8068,
+    "target_question": 25932,
+    "target": 1,
+    "last_answer_group": [
+      14.8051,
+      1,
+      11465,
+      1.0,
+      0.0,
+      5.0,
+      2.0,
+      16
+    ],
+    "last_video": [
+      14.806669212962962,
+      2,
+      17168,
+      0.0,
+      0.0,
+      75.1,
+      0.0,
+      1
+    ],
+    "answer_steps": 2,
+    "mixed_steps": 8
+  },
+  "padding": "kind=0; positions >= length are masked",
+  "window": "up to 20 distinct answer timestamps plus up to 20 completed videos; answers are never displaced"
+}

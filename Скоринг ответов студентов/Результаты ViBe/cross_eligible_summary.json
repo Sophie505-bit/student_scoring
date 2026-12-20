@@ -1,0 +1,5 @@
+{
+  "targets_with_definitely_prior_other_course_answer": 155218,
+  "students": 393,
+  "time_rule": "latest possible other-course day < earliest possible target day"
+}

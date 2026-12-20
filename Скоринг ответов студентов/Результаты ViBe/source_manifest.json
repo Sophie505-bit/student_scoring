@@ -1,0 +1,21 @@
+{
+  "source": "https://huggingface.co/datasets/vicharanashala-org/Verified_Active_Learning_at_Scale_Learner_Activity_Data_from_an_AI-Driven_Engagement_Platform",
+  "license": "MIT according to the dataset card",
+  "files": [
+    {"name": "enrolments.csv.gz", "bytes": 152095, "sha256": "A02842D8977B78F4C13CF6DA3961664A665E52C559E20A92EFEC1E537DFF6471"},
+    {"name": "offerings.csv.gz", "bytes": 1137, "sha256": "934AA721145BD7605E21700BF5E7FF130D38E99A366F64BD5DBCE9128C4BA05C"},
+    {"name": "quiz_question_scores.csv.gz", "bytes": 38207214, "sha256": "534F0B689931EED6A6B5D8EA848F29255B9770E13BCF3B332FB6D578B4AB8F94"},
+    {"name": "watch_sessions.csv.gz", "bytes": 35144389, "sha256": "6645197EB7A7E4DEF77C42F13B5B43DD4BF009E723EABE986A04708CEB3A1CA2"},
+    {"name": "quiz_submissions.csv.gz", "bytes": 15958467, "sha256": "773EFFD4C99C085F72E7EE6C3A5A9DDEF3F97615A664FD79780265FDD62AFE8D"},
+    {"name": "quiz_attempts.csv.gz", "bytes": 26110943, "sha256": "8344AEC00C167FC12125C51998D47DE78A3E4EC43EB3918BC07FB4FE8C864EFC"}
+  ],
+  "notebooks": ["../01_course_time.ipynb", "../03_public_baselines.ipynb"],
+  "target_definition": "CORRECT versus INCORRECT on first person-offering-question answer with at least 20 strictly earlier scored answers; same submitted_day excluded",
+  "video_definition": "non-bulk, non-deleted session with positive duration and end_day strictly before target submitted_day",
+  "grouped_sequence_file": "grouped_sequence_inputs.npz",
+  "grouped_sequence_sha256": "655d1378fe647759e9bb7595c38e00088ae7ea3a5b5e9887294e0dff5fca0eb1",
+  "grouped_sequence_targets": 155218,
+  "grouped_sequence_students": 393,
+  "sequence_results": "Последовательные модели/",
+  "paired_comparisons": "paired_contrasts.csv"
+}

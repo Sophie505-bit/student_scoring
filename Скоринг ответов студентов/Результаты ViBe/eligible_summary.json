@@ -1,0 +1,18 @@
+{
+  "targets": 3558026,
+  "users": 5912,
+  "targets_with_prior_completed_video": 3533303,
+  "file": "eligible.csv.gz",
+  "columns": [
+    "person_id",
+    "offering_id",
+    "course_id",
+    "question_id",
+    "submitted_day",
+    "target",
+    "prior_answers",
+    "prior_correct",
+    "prior_completed_videos",
+    "prior_completed_video_seconds"
+  ]
+}

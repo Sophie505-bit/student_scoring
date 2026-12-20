@@ -1,0 +1,1210 @@
+{
+  "first_binary_rows": 3677281,
+  "first_binary_unique_person_offering_question": 3677279,
+  "first_binary_repeated_keys": 2,
+  "first_binary_exact_duplicate_extra_rows": 0,
+  "first_binary_without_matching_submission": 0,
+  "first_binary_without_any_start_before_submit": 2,
+  "first_binary_with_multiple_starts_before_submit": 204083,
+  "partial_first_rows": 5475,
+  "status_by_attempt": [
+    {
+      "attempt_no": 1,
+      "status": "CORRECT",
+      "rows": 3097924
+    },
+    {
+      "attempt_no": 1,
+      "status": "INCORRECT",
+      "rows": 579357
+    },
+    {
+      "attempt_no": 1,
+      "status": "PARTIAL",
+      "rows": 5475
+    },
+    {
+      "attempt_no": 2,
+      "status": "CORRECT",
+      "rows": 607703
+    },
+    {
+      "attempt_no": 2,
+      "status": "INCORRECT",
+      "rows": 188833
+    },
+    {
+      "attempt_no": 2,
+      "status": "PARTIAL",
+      "rows": 2037
+    },
+    {
+      "attempt_no": 3,
+      "status": "CORRECT",
+      "rows": 203316
+    },
+    {
+      "attempt_no": 3,
+      "status": "INCORRECT",
+      "rows": 85268
+    },
+    {
+      "attempt_no": 3,
+      "status": "PARTIAL",
+      "rows": 1072
+    },
+    {
+      "attempt_no": 4,
+      "status": "CORRECT",
+      "rows": 89845
+    },
+    {
+      "attempt_no": 4,
+      "status": "INCORRECT",
+      "rows": 45242
+    },
+    {
+      "attempt_no": 4,
+      "status": "PARTIAL",
+      "rows": 582
+    },
+    {
+      "attempt_no": 5,
+      "status": "CORRECT",
+      "rows": 44597
+    },
+    {
+      "attempt_no": 5,
+      "status": "INCORRECT",
+      "rows": 26010
+    },
+    {
+      "attempt_no": 5,
+      "status": "PARTIAL",
+      "rows": 337
+    },
+    {
+      "attempt_no": 6,
+      "status": "CORRECT",
+      "rows": 25269
+    },
+    {
+      "attempt_no": 6,
+      "status": "INCORRECT",
+      "rows": 16957
+    },
+    {
+      "attempt_no": 6,
+      "status": "PARTIAL",
+      "rows": 228
+    },
+    {
+      "attempt_no": 7,
+      "status": "CORRECT",
+      "rows": 16001
+    },
+    {
+      "attempt_no": 7,
+      "status": "INCORRECT",
+      "rows": 11674
+    },
+    {
+      "attempt_no": 7,
+      "status": "PARTIAL",
+      "rows": 154
+    },
+    {
+      "attempt_no": 8,
+      "status": "CORRECT",
+      "rows": 10830
+    },
+    {
+      "attempt_no": 8,
+      "status": "INCORRECT",
+      "rows": 8412
+    },
+    {
+      "attempt_no": 8,
+      "status": "PARTIAL",
+      "rows": 92
+    },
+    {
+      "attempt_no": 9,
+      "status": "CORRECT",
+      "rows": 7630
+    },
+    {
+      "attempt_no": 9,
+      "status": "INCORRECT",
+      "rows": 6204
+    },
+    {
+      "attempt_no": 9,
+      "status": "PARTIAL",
+      "rows": 69
+    },
+    {
+      "attempt_no": 10,
+      "status": "CORRECT",
+      "rows": 5435
+    },
+    {
+      "attempt_no": 10,
+      "status": "INCORRECT",
+      "rows": 4770
+    },
+    {
+      "attempt_no": 10,
+      "status": "PARTIAL",
+      "rows": 58
+    },
+    {
+      "attempt_no": 11,
+      "status": "CORRECT",
+      "rows": 3971
+    },
+    {
+      "attempt_no": 11,
+      "status": "INCORRECT",
+      "rows": 3583
+    },
+    {
+      "attempt_no": 11,
+      "status": "PARTIAL",
+      "rows": 40
+    },
+    {
+      "attempt_no": 12,
+      "status": "CORRECT",
+      "rows": 2105
+    },
+    {
+      "attempt_no": 12,
+      "status": "INCORRECT",
+      "rows": 2062
+    },
+    {
+      "attempt_no": 12,
+      "status": "PARTIAL",
+      "rows": 29
+    },
+    {
+      "attempt_no": 13,
+      "status": "CORRECT",
+      "rows": 1670
+    },
+    {
+      "attempt_no": 13,
+      "status": "INCORRECT",
+      "rows": 1667
+    },
+    {
+      "attempt_no": 13,
+      "status": "PARTIAL",
+      "rows": 21
+    },
+    {
+      "attempt_no": 14,
+      "status": "CORRECT",
+      "rows": 1323
+    },
+    {
+      "attempt_no": 14,
+      "status": "INCORRECT",
+      "rows": 1364
+    },
+    {
+      "attempt_no": 14,
+      "status": "PARTIAL",
+      "rows": 14
+    },
+    {
+      "attempt_no": 15,
+      "status": "CORRECT",
+      "rows": 1054
+    },
+    {
+      "attempt_no": 15,
+      "status": "INCORRECT",
+      "rows": 1156
+    },
+    {
+      "attempt_no": 15,
+      "status": "PARTIAL",
+      "rows": 18
+    },
+    {
+      "attempt_no": 16,
+      "status": "CORRECT",
+      "rows": 898
+    },
+    {
+      "attempt_no": 16,
+      "status": "INCORRECT",
+      "rows": 986
+    },
+    {
+      "attempt_no": 16,
+      "status": "PARTIAL",
+      "rows": 11
+    },
+    {
+      "attempt_no": 17,
+      "status": "CORRECT",
+      "rows": 768
+    },
+    {
+      "attempt_no": 17,
+      "status": "INCORRECT",
+      "rows": 844
+    },
+    {
+      "attempt_no": 17,
+      "status": "PARTIAL",
+      "rows": 11
+    },
+    {
+      "attempt_no": 18,
+      "status": "CORRECT",
+      "rows": 647
+    },
+    {
+      "attempt_no": 18,
+      "status": "INCORRECT",
+      "rows": 711
+    },
+    {
+      "attempt_no": 18,
+      "status": "PARTIAL",
+      "rows": 6
+    },
+    {
+      "attempt_no": 19,
+      "status": "CORRECT",
+      "rows": 532
+    },
+    {
+      "attempt_no": 19,
+      "status": "INCORRECT",
+      "rows": 614
+    },
+    {
+      "attempt_no": 19,
+      "status": "PARTIAL",
+      "rows": 6
+    },
+    {
+      "attempt_no": 20,
+      "status": "CORRECT",
+      "rows": 492
+    },
+    {
+      "attempt_no": 20,
+      "status": "INCORRECT",
+      "rows": 527
+    },
+    {
+      "attempt_no": 20,
+      "status": "PARTIAL",
+      "rows": 7
+    },
+    {
+      "attempt_no": 21,
+      "status": "CORRECT",
+      "rows": 410
+    },
+    {
+      "attempt_no": 21,
+      "status": "INCORRECT",
+      "rows": 487
+    },
+    {
+      "attempt_no": 21,
+      "status": "PARTIAL",
+      "rows": 4
+    },
+    {
+      "attempt_no": 22,
+      "status": "CORRECT",
+      "rows": 384
+    },
+    {
+      "attempt_no": 22,
+      "status": "INCORRECT",
+      "rows": 423
+    },
+    {
+      "attempt_no": 22,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 23,
+      "status": "CORRECT",
+      "rows": 333
+    },
+    {
+      "attempt_no": 23,
+      "status": "INCORRECT",
+      "rows": 376
+    },
+    {
+      "attempt_no": 23,
+      "status": "PARTIAL",
+      "rows": 6
+    },
+    {
+      "attempt_no": 24,
+      "status": "CORRECT",
+      "rows": 299
+    },
+    {
+      "attempt_no": 24,
+      "status": "INCORRECT",
+      "rows": 324
+    },
+    {
+      "attempt_no": 24,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 25,
+      "status": "CORRECT",
+      "rows": 252
+    },
+    {
+      "attempt_no": 25,
+      "status": "INCORRECT",
+      "rows": 319
+    },
+    {
+      "attempt_no": 25,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 26,
+      "status": "CORRECT",
+      "rows": 248
+    },
+    {
+      "attempt_no": 26,
+      "status": "INCORRECT",
+      "rows": 275
+    },
+    {
+      "attempt_no": 26,
+      "status": "PARTIAL",
+      "rows": 1
+    },
+    {
+      "attempt_no": 27,
+      "status": "CORRECT",
+      "rows": 211
+    },
+    {
+      "attempt_no": 27,
+      "status": "INCORRECT",
+      "rows": 269
+    },
+    {
+      "attempt_no": 27,
+      "status": "PARTIAL",
+      "rows": 1
+    },
+    {
+      "attempt_no": 28,
+      "status": "CORRECT",
+      "rows": 190
+    },
+    {
+      "attempt_no": 28,
+      "status": "INCORRECT",
+      "rows": 259
+    },
+    {
+      "attempt_no": 29,
+      "status": "CORRECT",
+      "rows": 194
+    },
+    {
+      "attempt_no": 29,
+      "status": "INCORRECT",
+      "rows": 236
+    },
+    {
+      "attempt_no": 30,
+      "status": "CORRECT",
+      "rows": 174
+    },
+    {
+      "attempt_no": 30,
+      "status": "INCORRECT",
+      "rows": 225
+    },
+    {
+      "attempt_no": 30,
+      "status": "PARTIAL",
+      "rows": 1
+    },
+    {
+      "attempt_no": 31,
+      "status": "CORRECT",
+      "rows": 171
+    },
+    {
+      "attempt_no": 31,
+      "status": "INCORRECT",
+      "rows": 204
+    },
+    {
+      "attempt_no": 31,
+      "status": "PARTIAL",
+      "rows": 1
+    },
+    {
+      "attempt_no": 32,
+      "status": "CORRECT",
+      "rows": 172
+    },
+    {
+      "attempt_no": 32,
+      "status": "INCORRECT",
+      "rows": 184
+    },
+    {
+      "attempt_no": 32,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 33,
+      "status": "CORRECT",
+      "rows": 153
+    },
+    {
+      "attempt_no": 33,
+      "status": "INCORRECT",
+      "rows": 170
+    },
+    {
+      "attempt_no": 33,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 34,
+      "status": "CORRECT",
+      "rows": 126
+    },
+    {
+      "attempt_no": 34,
+      "status": "INCORRECT",
+      "rows": 169
+    },
+    {
+      "attempt_no": 34,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 35,
+      "status": "CORRECT",
+      "rows": 120
+    },
+    {
+      "attempt_no": 35,
+      "status": "INCORRECT",
+      "rows": 160
+    },
+    {
+      "attempt_no": 35,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 36,
+      "status": "CORRECT",
+      "rows": 117
+    },
+    {
+      "attempt_no": 36,
+      "status": "INCORRECT",
+      "rows": 155
+    },
+    {
+      "attempt_no": 37,
+      "status": "CORRECT",
+      "rows": 121
+    },
+    {
+      "attempt_no": 37,
+      "status": "INCORRECT",
+      "rows": 136
+    },
+    {
+      "attempt_no": 37,
+      "status": "PARTIAL",
+      "rows": 2
+    },
+    {
+      "attempt_no": 38,
+      "status": "CORRECT",
+      "rows": 107
+    },
+    {
+      "attempt_no": 38,
+      "status": "INCORRECT",
+      "rows": 134
+    },
+    {
+      "attempt_no": 39,
+      "status": "CORRECT",
+      "rows": 94
+    },
+    {
+      "attempt_no": 39,
+      "status": "INCORRECT",
+      "rows": 132
+    },
+    {
+      "attempt_no": 40,
+      "status": "CORRECT",
+      "rows": 78
+    },
+    {
+      "attempt_no": 40,
+      "status": "INCORRECT",
+      "rows": 137
+    },
+    {
+      "attempt_no": 40,
+      "status": "PARTIAL",
+      "rows": 1
+    },
+    {
+      "attempt_no": 41,
+      "status": "CORRECT",
+      "rows": 82
+    },
+    {
+      "attempt_no": 41,
+      "status": "INCORRECT",
+      "rows": 130
+    },
+    {
+      "attempt_no": 42,
+      "status": "CORRECT",
+      "rows": 80
+    },
+    {
+      "attempt_no": 42,
+      "status": "INCORRECT",
+      "rows": 127
+    },
+    {
+      "attempt_no": 43,
+      "status": "CORRECT",
+      "rows": 81
+    },
+    {
+      "attempt_no": 43,
+      "status": "INCORRECT",
+      "rows": 110
+    },
+    {
+      "attempt_no": 44,
+      "status": "CORRECT",
+      "rows": 71
+    },
+    {
+      "attempt_no": 44,
+      "status": "INCORRECT",
+      "rows": 110
+    },
+    {
+      "attempt_no": 44,
+      "status": "PARTIAL",
+      "rows": 1
+    },
+    {
+      "attempt_no": 45,
+      "status": "CORRECT",
+      "rows": 68
+    },
+    {
+      "attempt_no": 45,
+      "status": "INCORRECT",
+      "rows": 112
+    },
+    {
+      "attempt_no": 46,
+      "status": "CORRECT",
+      "rows": 67
+    },
+    {
+      "attempt_no": 46,
+      "status": "INCORRECT",
+      "rows": 113
+    },
+    {
+      "attempt_no": 47,
+      "status": "CORRECT",
+      "rows": 68
+    },
+    {
+      "attempt_no": 47,
+      "status": "INCORRECT",
+      "rows": 109
+    },
+    {
+      "attempt_no": 48,
+      "status": "CORRECT",
+      "rows": 62
+    },
+    {
+      "attempt_no": 48,
+      "status": "INCORRECT",
+      "rows": 105
+    },
+    {
+      "attempt_no": 49,
+      "status": "CORRECT",
+      "rows": 61
+    },
+    {
+      "attempt_no": 49,
+      "status": "INCORRECT",
+      "rows": 100
+    },
+    {
+      "attempt_no": 50,
+      "status": "CORRECT",
+      "rows": 59
+    },
+    {
+      "attempt_no": 50,
+      "status": "INCORRECT",
+      "rows": 96
+    },
+    {
+      "attempt_no": 51,
+      "status": "CORRECT",
+      "rows": 54
+    },
+    {
+      "attempt_no": 51,
+      "status": "INCORRECT",
+      "rows": 98
+    },
+    {
+      "attempt_no": 52,
+      "status": "CORRECT",
+      "rows": 54
+    },
+    {
+      "attempt_no": 52,
+      "status": "INCORRECT",
+      "rows": 97
+    },
+    {
+      "attempt_no": 53,
+      "status": "CORRECT",
+      "rows": 56
+    },
+    {
+      "attempt_no": 53,
+      "status": "INCORRECT",
+      "rows": 91
+    },
+    {
+      "attempt_no": 54,
+      "status": "CORRECT",
+      "rows": 54
+    },
+    {
+      "attempt_no": 54,
+      "status": "INCORRECT",
+      "rows": 84
+    },
+    {
+      "attempt_no": 55,
+      "status": "CORRECT",
+      "rows": 55
+    },
+    {
+      "attempt_no": 55,
+      "status": "INCORRECT",
+      "rows": 81
+    },
+    {
+      "attempt_no": 56,
+      "status": "CORRECT",
+      "rows": 57
+    },
+    {
+      "attempt_no": 56,
+      "status": "INCORRECT",
+      "rows": 79
+    },
+    {
+      "attempt_no": 57,
+      "status": "CORRECT",
+      "rows": 57
+    },
+    {
+      "attempt_no": 57,
+      "status": "INCORRECT",
+      "rows": 79
+    },
+    {
+      "attempt_no": 58,
+      "status": "CORRECT",
+      "rows": 52
+    },
+    {
+      "attempt_no": 58,
+      "status": "INCORRECT",
+      "rows": 82
+    },
+    {
+      "attempt_no": 59,
+      "status": "CORRECT",
+      "rows": 56
+    },
+    {
+      "attempt_no": 59,
+      "status": "INCORRECT",
+      "rows": 79
+    },
+    {
+      "attempt_no": 60,
+      "status": "CORRECT",
+      "rows": 53
+    },
+    {
+      "attempt_no": 60,
+      "status": "INCORRECT",
+      "rows": 77
+    },
+    {
+      "attempt_no": 61,
+      "status": "CORRECT",
+      "rows": 53
+    },
+    {
+      "attempt_no": 61,
+      "status": "INCORRECT",
+      "rows": 73
+    },
+    {
+      "attempt_no": 62,
+      "status": "CORRECT",
+      "rows": 47
+    },
+    {
+      "attempt_no": 62,
+      "status": "INCORRECT",
+      "rows": 76
+    },
+    {
+      "attempt_no": 63,
+      "status": "CORRECT",
+      "rows": 47
+    },
+    {
+      "attempt_no": 63,
+      "status": "INCORRECT",
+      "rows": 71
+    },
+    {
+      "attempt_no": 64,
+      "status": "CORRECT",
+      "rows": 41
+    },
+    {
+      "attempt_no": 64,
+      "status": "INCORRECT",
+      "rows": 75
+    },
+    {
+      "attempt_no": 65,
+      "status": "CORRECT",
+      "rows": 41
+    },
+    {
+      "attempt_no": 65,
+      "status": "INCORRECT",
+      "rows": 71
+    },
+    {
+      "attempt_no": 66,
+      "status": "CORRECT",
+      "rows": 39
+    },
+    {
+      "attempt_no": 66,
+      "status": "INCORRECT",
+      "rows": 68
+    },
+    {
+      "attempt_no": 67,
+      "status": "CORRECT",
+      "rows": 34
+    },
+    {
+      "attempt_no": 67,
+      "status": "INCORRECT",
+      "rows": 68
+    },
+    {
+      "attempt_no": 68,
+      "status": "CORRECT",
+      "rows": 30
+    },
+    {
+      "attempt_no": 68,
+      "status": "INCORRECT",
+      "rows": 66
+    },
+    {
+      "attempt_no": 69,
+      "status": "CORRECT",
+      "rows": 36
+    },
+    {
+      "attempt_no": 69,
+      "status": "INCORRECT",
+      "rows": 56
+    },
+    {
+      "attempt_no": 70,
+      "status": "CORRECT",
+      "rows": 30
+    },
+    {
+      "attempt_no": 70,
+      "status": "INCORRECT",
+      "rows": 58
+    },
+    {
+      "attempt_no": 71,
+      "status": "CORRECT",
+      "rows": 29
+    },
+    {
+      "attempt_no": 71,
+      "status": "INCORRECT",
+      "rows": 56
+    },
+    {
+      "attempt_no": 72,
+      "status": "CORRECT",
+      "rows": 28
+    },
+    {
+      "attempt_no": 72,
+      "status": "INCORRECT",
+      "rows": 57
+    },
+    {
+      "attempt_no": 73,
+      "status": "CORRECT",
+      "rows": 28
+    },
+    {
+      "attempt_no": 73,
+      "status": "INCORRECT",
+      "rows": 57
+    },
+    {
+      "attempt_no": 74,
+      "status": "CORRECT",
+      "rows": 29
+    },
+    {
+      "attempt_no": 74,
+      "status": "INCORRECT",
+      "rows": 50
+    },
+    {
+      "attempt_no": 75,
+      "status": "CORRECT",
+      "rows": 29
+    },
+    {
+      "attempt_no": 75,
+      "status": "INCORRECT",
+      "rows": 48
+    },
+    {
+      "attempt_no": 76,
+      "status": "CORRECT",
+      "rows": 27
+    },
+    {
+      "attempt_no": 76,
+      "status": "INCORRECT",
+      "rows": 47
+    },
+    {
+      "attempt_no": 77,
+      "status": "CORRECT",
+      "rows": 25
+    },
+    {
+      "attempt_no": 77,
+      "status": "INCORRECT",
+      "rows": 45
+    },
+    {
+      "attempt_no": 78,
+      "status": "CORRECT",
+      "rows": 25
+    },
+    {
+      "attempt_no": 78,
+      "status": "INCORRECT",
+      "rows": 44
+    },
+    {
+      "attempt_no": 79,
+      "status": "CORRECT",
+      "rows": 23
+    },
+    {
+      "attempt_no": 79,
+      "status": "INCORRECT",
+      "rows": 43
+    },
+    {
+      "attempt_no": 80,
+      "status": "CORRECT",
+      "rows": 22
+    },
+    {
+      "attempt_no": 80,
+      "status": "INCORRECT",
+      "rows": 42
+    },
+    {
+      "attempt_no": 81,
+      "status": "CORRECT",
+      "rows": 23
+    },
+    {
+      "attempt_no": 81,
+      "status": "INCORRECT",
+      "rows": 41
+    },
+    {
+      "attempt_no": 82,
+      "status": "CORRECT",
+      "rows": 20
+    },
+    {
+      "attempt_no": 82,
+      "status": "INCORRECT",
+      "rows": 42
+    },
+    {
+      "attempt_no": 83,
+      "status": "CORRECT",
+      "rows": 23
+    },
+    {
+      "attempt_no": 83,
+      "status": "INCORRECT",
+      "rows": 40
+    },
+    {
+      "attempt_no": 84,
+      "status": "CORRECT",
+      "rows": 26
+    },
+    {
+      "attempt_no": 84,
+      "status": "INCORRECT",
+      "rows": 38
+    },
+    {
+      "attempt_no": 85,
+      "status": "CORRECT",
+      "rows": 23
+    },
+    {
+      "attempt_no": 85,
+      "status": "INCORRECT",
+      "rows": 41
+    },
+    {
+      "attempt_no": 86,
+      "status": "CORRECT",
+      "rows": 23
+    },
+    {
+      "attempt_no": 86,
+      "status": "INCORRECT",
+      "rows": 39
+    },
+    {
+      "attempt_no": 87,
+      "status": "CORRECT",
+      "rows": 25
+    },
+    {
+      "attempt_no": 87,
+      "status": "INCORRECT",
+      "rows": 36
+    },
+    {
+      "attempt_no": 88,
+      "status": "CORRECT",
+      "rows": 19
+    },
+    {
+      "attempt_no": 88,
+      "status": "INCORRECT",
+      "rows": 40
+    },
+    {
+      "attempt_no": 89,
+      "status": "CORRECT",
+      "rows": 21
+    },
+    {
+      "attempt_no": 89,
+      "status": "INCORRECT",
+      "rows": 37
+    },
+    {
+      "attempt_no": 90,
+      "status": "CORRECT",
+      "rows": 19
+    },
+    {
+      "attempt_no": 90,
+      "status": "INCORRECT",
+      "rows": 39
+    },
+    {
+      "attempt_no": 91,
+      "status": "CORRECT",
+      "rows": 24
+    },
+    {
+      "attempt_no": 91,
+      "status": "INCORRECT",
+      "rows": 34
+    },
+    {
+      "attempt_no": 92,
+      "status": "CORRECT",
+      "rows": 22
+    },
+    {
+      "attempt_no": 92,
+      "status": "INCORRECT",
+      "rows": 31
+    },
+    {
+      "attempt_no": 93,
+      "status": "CORRECT",
+      "rows": 19
+    },
+    {
+      "attempt_no": 93,
+      "status": "INCORRECT",
+      "rows": 35
+    },
+    {
+      "attempt_no": 94,
+      "status": "CORRECT",
+      "rows": 21
+    },
+    {
+      "attempt_no": 94,
+      "status": "INCORRECT",
+      "rows": 33
+    },
+    {
+      "attempt_no": 95,
+      "status": "CORRECT",
+      "rows": 20
+    },
+    {
+      "attempt_no": 95,
+      "status": "INCORRECT",
+      "rows": 33
+    },
+    {
+      "attempt_no": 96,
+      "status": "CORRECT",
+      "rows": 18
+    },
+    {
+      "attempt_no": 96,
+      "status": "INCORRECT",
+      "rows": 36
+    },
+    {
+      "attempt_no": 97,
+      "status": "CORRECT",
+      "rows": 17
+    },
+    {
+      "attempt_no": 97,
+      "status": "INCORRECT",
+      "rows": 35
+    },
+    {
+      "attempt_no": 98,
+      "status": "CORRECT",
+      "rows": 20
+    },
+    {
+      "attempt_no": 98,
+      "status": "INCORRECT",
+      "rows": 32
+    },
+    {
+      "attempt_no": 99,
+      "status": "CORRECT",
+      "rows": 15
+    },
+    {
+      "attempt_no": 99,
+      "status": "INCORRECT",
+      "rows": 33
+    },
+    {
+      "attempt_no": 100,
+      "status": "CORRECT",
+      "rows": 18
+    },
+    {
+      "attempt_no": 100,
+      "status": "INCORRECT",
+      "rows": 30
+    },
+    {
+      "attempt_no": 101,
+      "status": "CORRECT",
+      "rows": 14
+    },
+    {
+      "attempt_no": 101,
+      "status": "INCORRECT",
+      "rows": 28
+    }
+  ],
+  "sample_repeated_first_question": [
+    "U006233",
+    "O004",
+    "QN023146",
+    2,
+    8.3216,
+    8.5343
+  ]
+}

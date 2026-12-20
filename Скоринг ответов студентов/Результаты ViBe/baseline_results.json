@@ -1,0 +1,103 @@
+{
+  "protocol": {
+    "outer_split": "3 disjoint student folds, seed 42",
+    "target": "first binary answer to person-offering-question after 20 earlier scored answers",
+    "time": "immediately before submitted_day; same-day ties excluded",
+    "video": "only completed non-bulk, non-deleted sessions",
+    "item_and_course_rate": "5-fold crossfit by student on outer train; outer train for test",
+    "regularization": "L2 0.001, same for both logistic models"
+  },
+  "metrics": [
+    {
+      "fold": 0,
+      "model": "answers",
+      "targets": 1202849,
+      "students": 1971,
+      "iterations": 8,
+      "converged": true,
+      "logloss": 0.35347458720207214,
+      "brier": 0.10766523331403732,
+      "auc": 0.8014372131941142
+    },
+    {
+      "fold": 0,
+      "model": "answers_video",
+      "targets": 1202849,
+      "students": 1971,
+      "iterations": 10,
+      "converged": true,
+      "logloss": 0.3534777760505676,
+      "brier": 0.10766278952360153,
+      "auc": 0.8014187809389295
+    },
+    {
+      "fold": 1,
+      "model": "answers",
+      "targets": 1180003,
+      "students": 1971,
+      "iterations": 7,
+      "converged": true,
+      "logloss": 0.35180041193962097,
+      "brier": 0.10714533179998398,
+      "auc": 0.8048150862341293
+    },
+    {
+      "fold": 1,
+      "model": "answers_video",
+      "targets": 1180003,
+      "students": 1971,
+      "iterations": 12,
+      "converged": true,
+      "logloss": 0.35179322957992554,
+      "brier": 0.10714341700077057,
+      "auc": 0.8047939118539933
+    },
+    {
+      "fold": 2,
+      "model": "answers",
+      "targets": 1175174,
+      "students": 1970,
+      "iterations": 8,
+      "converged": true,
+      "logloss": 0.3480544686317444,
+      "brier": 0.10580693930387497,
+      "auc": 0.8075020541030603
+    },
+    {
+      "fold": 2,
+      "model": "answers_video",
+      "targets": 1175174,
+      "students": 1970,
+      "iterations": 12,
+      "converged": true,
+      "logloss": 0.3480388820171356,
+      "brier": 0.10580131411552429,
+      "auc": 0.8075261199109097
+    },
+    {
+      "fold": "all",
+      "model": "answers",
+      "targets": 3558026,
+      "students": 5912,
+      "logloss": 0.3511291742324829,
+      "brier": 0.10687903314828873,
+      "auc": 0.8045546447834286
+    },
+    {
+      "fold": "all",
+      "model": "answers_video",
+      "targets": 3558026,
+      "students": 5912,
+      "logloss": 0.3511226773262024,
+      "brier": 0.1068757101893425,
+      "auc": 0.8045498160211736
+    }
+  ],
+  "paired_contrast": {
+    "delta_logloss_answers_video_minus_answers": -6.46488115307875e-06,
+    "bootstrap_95_low": -2.232222026286669e-05,
+    "bootstrap_95_high": 1.0013142241262992e-05,
+    "resample_unit": "student",
+    "bootstrap_draws": 3000
+  }
+}
