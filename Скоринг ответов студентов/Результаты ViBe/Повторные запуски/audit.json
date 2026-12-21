@@ -1,0 +1,16 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "input_sha256": "655d1378fe647759e9bb7595c38e00088ae7ea3a5b5e9887294e0dff5fca0eb1",
+  "max_epoch": 25,
+  "learning_rates": [
+    0.001
+  ],
+  "test_targets": 35126,
+  "test_students": 79,
+  "bootstrap": "2000 percentile resamples of students, averaging per-target losses across model seeds before resampling; seed 2026",
+  "warning": "shared test students across seeds; CI describes student sampling, while seed range is reported separately"
+}

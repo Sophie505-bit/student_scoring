@@ -1,0 +1,10 @@
+{
+  "model": "sparse_logistic_answer_history_question_course_video_cross_course",
+  "selected_C": 1.0,
+  "validation_logloss": 0.34815872685746907,
+  "test_targets": 35126,
+  "test_students": 79,
+  "logloss": 0.3656172334555801,
+  "brier": 0.1124107788963162,
+  "auc": 0.7835618968479741
+}

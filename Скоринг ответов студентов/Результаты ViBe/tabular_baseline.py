@@ -29,9 +29,12 @@ def metrics(y, p):
             "auc": auc_midrank(y, p)}
 
 
-def main(with_video=False):
+def main(with_video=False, with_cross_course=False):
+    assert not with_cross_course or with_video, "Cross-course comparison keeps the video control fixed"
     source = Path(__file__).parent / "grouped_sequence_inputs.npz"
-    out = ROOT / "work" / "vibe_audit" / ("tabular_video_full_seed42" if with_video else "tabular_full_seed42")
+    out = ROOT / "work" / "vibe_audit" / (
+        "tabular_cross_full_seed42" if with_cross_course else
+        "tabular_video_full_seed42" if with_video else "tabular_full_seed42")
     out.mkdir(parents=True, exist_ok=True)
     with open(source, "rb") as fh:
         digest = hashlib.file_digest(fh, "sha256").hexdigest()
@@ -59,6 +62,21 @@ def main(with_video=False):
         recent_gap[~np.isfinite(recent_gap)] = 0
         numeric = np.column_stack((numeric, np.log1p(video_steps),
                                    np.log1p(seconds), recent_gap))
+    cross_hash = None
+    if with_cross_course:
+        cross_path = Path(__file__).parent / "Межкурсовая история" / "cross_course_features.npz"
+        with open(cross_path, "rb") as fh:
+            cross_hash = hashlib.file_digest(fh, "sha256").hexdigest()
+        with np.load(cross_path) as file:
+            cross = {key: file[key] for key in file.files}
+        for key in ("user", "offering", "course", "question", "target", "target_day"):
+            assert np.array_equal(cross[key], arrays[key]), key
+        other_count = cross["prior_other_answers"].astype(np.float64)
+        other_correct = cross["prior_other_correct"].astype(np.float64)
+        other_courses = cross["prior_other_courses"].astype(np.float64)
+        numeric = np.column_stack((numeric, np.log1p(other_count),
+                                   (other_correct + 1) / (other_count + 2),
+                                   np.log1p(other_courses)))
     mean = numeric[split["train"]].mean(0)
     std = numeric[split["train"]].std(0)
     std[std < 1e-8] = 1
@@ -104,7 +122,8 @@ def main(with_video=False):
         print("C", C, "validation", score, convergence, flush=True)
     validation, selected_C, coef, convergence = min(trials, key=lambda x: x[0])
     p_test = expit(X[split["test"]] @ coef)
-    result = {"model": "sparse_logistic_answer_history_question_course" + ("_video" if with_video else ""),
+    result = {"model": "sparse_logistic_answer_history_question_course" +
+              ("_video" if with_video else "") + ("_cross_course" if with_cross_course else ""),
               "selected_C": selected_C, "validation_logloss": validation,
               "test_targets": len(p_test), "test_students": len(test_users),
               **metrics(y[split["test"]], p_test)}
@@ -123,7 +142,11 @@ def main(with_video=False):
                           for key, indices in split.items()},
                 "features": (["past_answer_count", "past_correct_rate"] +
                              (["video_steps", "video_seconds", "latest_video_gap"] if with_video else []) +
+                             (["safe_prior_other_course_answers", "safe_prior_other_course_correct_rate",
+                               "safe_prior_other_courses"] if with_cross_course else []) +
                              ["target_question_id", "target_course_id"]),
+                "cross_course_features_sha256": cross_hash,
+                "cross_course_time_rule": "latest possible other-course event < earliest possible target" if with_cross_course else None,
                 "feature_timing": "all past-answer features strictly before target; question and course known at target",
                 "validation_C": [0.1, 1.0, 10.0],
                 "selected_C": selected_C, "convergence": convergence,
@@ -135,4 +158,6 @@ def main(with_video=False):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--with-video", action="store_true")
-    main(parser.parse_args().with_video)
+    parser.add_argument("--with-cross-course", action="store_true")
+    args = parser.parse_args()
+    main(args.with_video, args.with_cross_course)

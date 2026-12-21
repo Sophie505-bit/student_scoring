@@ -1,0 +1,28 @@
+{
+  "targets": 155218,
+  "students": 393,
+  "source_rows": 5150423,
+  "selected_user_rows": 494800,
+  "with_safe_other_course_answer": 155218,
+  "median_other_answers": 286.0,
+  "p90_other_answers": 1511.0,
+  "max_other_answers": 2683,
+  "median_other_courses": 1.0,
+  "time_rule": "latest possible other-course timestamp < earliest possible target timestamp",
+  "example": {
+    "user": 77,
+    "target_offering": 17,
+    "target_course": 9,
+    "target_question": 25932,
+    "target_day": 14.8068,
+    "target_earliest_ordinal": 739751.8068,
+    "other_course_prior_answers": 846,
+    "last_safe_other_event": {
+      "offering": 6,
+      "course": 8,
+      "relative_day": 109.8712,
+      "status": "CORRECT",
+      "latest_possible_ordinal": 739725.8712
+    }
+  }
+}

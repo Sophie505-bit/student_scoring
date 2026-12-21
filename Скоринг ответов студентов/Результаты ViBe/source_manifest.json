@@ -17,5 +17,9 @@
   "grouped_sequence_targets": 155218,
   "grouped_sequence_students": 393,
   "sequence_results": "Последовательные модели/",
-  "paired_comparisons": "paired_contrasts.csv"
+  "paired_comparisons": "paired_contrasts.csv",
+  "repeat_results": "Повторные запуски/",
+  "repeat_protocol": "three initializations 42, 43, 44; student-disjoint fixed split; 25 maximum epochs; patience 5; learning rate 0.001",
+  "cross_course_results": "Межкурсовая история/",
+  "cross_course_protocol": "other course binary answer, latest possible source date strictly before earliest possible target date; same user-disjoint split and test keys as tabular video control"
 }

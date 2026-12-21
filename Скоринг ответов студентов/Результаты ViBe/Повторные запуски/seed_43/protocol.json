@@ -1,0 +1,49 @@
+{
+  "input": "C:\\Users\\User\\Documents\\Codex\\2026-11-23\\ai-for-education-cross-domain-modeling\\\u0421\u043a\u043e\u0440\u0438\u043d\u0433 \u043e\u0442\u0432\u0435\u0442\u043e\u0432 \u0441\u0442\u0443\u0434\u0435\u043d\u0442\u043e\u0432\\\u0420\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442\u044b ViBe\\grouped_sequence_inputs.npz",
+  "input_sha256": "655d1378fe647759e9bb7595c38e00088ae7ea3a5b5e9887294e0dff5fca0eb1",
+  "numpy_version": "2.5.4",
+  "torch_version": "2.15.0+cpu",
+  "pilot_users": 0,
+  "max_epoch": 25,
+  "learning_rates": [
+    0.001
+  ],
+  "patience": 5,
+  "seed": 43,
+  "split": {
+    "train": {
+      "targets": 86479,
+      "students": 235,
+      "target_rate": 0.8384463280102684
+    },
+    "valid": {
+      "targets": 33613,
+      "students": 79,
+      "target_rate": 0.8605004016303216
+    },
+    "test": {
+      "targets": 35126,
+      "students": 79,
+      "target_rate": 0.8421112566190286
+    }
+  },
+  "identical_test_targets": true,
+  "unseen_category_policy": "question, course, answer item, and video item unseen in training map to zero embedding; video and answer namespaces are distinct",
+  "unseen_target_rates": {
+    "train": {
+      "target_question": 0.0,
+      "target_course": 0.0
+    },
+    "valid": {
+      "target_question": 0.07583375479725106,
+      "target_course": 0.024306072055454736
+    },
+    "test": {
+      "target_question": 0.16682799066218756,
+      "target_course": 0.07700848374423504
+    }
+  },
+  "paired_interval": "2000 percentile bootstrap resamples of students, preserving all their test answers; seed 2026",
+  "full_perseus_pipeline": false,
+  "note": "Official pinned Perseus history aggregator; same event-encoder design in each independently trained model; not full Perseus system"
+}

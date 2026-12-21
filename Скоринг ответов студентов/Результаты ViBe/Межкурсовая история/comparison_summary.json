@@ -1,0 +1,42 @@
+{
+  "protocol": "different course; latest possible source timestamp strictly before earliest possible target timestamp",
+  "all_target_keys_match": true,
+  "result": {
+    "candidate": "video_plus_safe_other_courses",
+    "reference": "video_same_course_only",
+    "baseline_logloss": 0.36642534497444973,
+    "candidate_logloss": 0.3656172334555801,
+    "delta_logloss": -0.0008081115188695084,
+    "ci_low": -0.0016733831084311836,
+    "ci_high": -5.737762856925941e-05,
+    "test_targets": 35126,
+    "test_students": 79
+  },
+  "test_courses": 15,
+  "courses_better": 9,
+  "courses_worse": 6,
+  "courses_with_at_least_10_test_students": 2,
+  "adequate_size_course_results": [
+    {
+      "course_id": 5,
+      "baseline_logloss": 0.24330451959216756,
+      "candidate_logloss": 0.2438364431262067,
+      "delta_logloss": 0.0005319235340391095,
+      "ci_low": 0.00011178772650503921,
+      "ci_high": 0.0009468951691939021,
+      "test_targets": 5606,
+      "test_students": 29
+    },
+    {
+      "course_id": 9,
+      "baseline_logloss": 0.4041061293712447,
+      "candidate_logloss": 0.4031963157358626,
+      "delta_logloss": -0.0009098136353820308,
+      "ci_low": -0.001874148792554472,
+      "ci_high": -3.8093451505219364e-05,
+      "test_targets": 18314,
+      "test_students": 35
+    }
+  ],
+  "interval_note": "student-cluster percentile bootstrap, 2000 resamples; per-course intervals with few students are descriptive"
+}

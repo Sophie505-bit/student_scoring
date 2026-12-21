@@ -79,6 +79,12 @@ def metrics(y, p):
 
 def run(args):
     torch.set_num_threads(2)
+    output = Path(args.output)
+    output.mkdir(parents=True, exist_ok=True)
+    checkpoint_dir = output / "checkpoints"
+    checkpoint_dir.mkdir(exist_ok=True)
+    with open(args.input, "rb") as source:
+        input_digest = hashlib.file_digest(source, "sha256").hexdigest()
     data = np.load(args.input)
     arrays = {name: data[name] for name in data.files}
     all_users = np.unique(arrays["user"])
@@ -149,7 +155,24 @@ def run(args):
         optimizer = torch.optim.AdamW(model.parameters(), lr=learning_rate, weight_decay=1e-4)
         best_epoch, best_loss, best_state = 0, float("inf"), None
         curve = []
-        for epoch in range(1, max_epochs + 1):
+        checkpoint = checkpoint_dir / f"{mode}_{model.backbone_name}_{learning_rate}_seed{seed}.pt"
+        signature = (input_digest, args.pilot_users, max_epochs, args.patience,
+                     mode, model.backbone_name, learning_rate, seed)
+        first_epoch = 1
+        if checkpoint.exists():
+            saved = torch.load(checkpoint, map_location="cpu", weights_only=False)
+            assert tuple(saved["signature"]) == signature, checkpoint
+            model.load_state_dict(saved["model"])
+            optimizer.load_state_dict(saved["optimizer"])
+            torch.set_rng_state(saved["rng"])
+            best_epoch, best_loss = saved["best_epoch"], saved["best_loss"]
+            best_state, curve = saved["best_state"], saved["curve"]
+            first_epoch = saved["epoch"] + 1
+            print("resumed", checkpoint.name, "after epoch", saved["epoch"], flush=True)
+            if saved["complete"]:
+                model.load_state_dict(best_state)
+                return best_epoch, best_loss, curve
+        for epoch in range(first_epoch, max_epochs + 1):
             model.train()
             order = np.random.default_rng(seed + epoch).permutation(train_idx)
             for ix in np.array_split(order, max(1, math.ceil(len(order) / BATCH))):
@@ -169,13 +192,19 @@ def run(args):
                 best_state = {k: v.detach().clone() for k, v in model.state_dict().items()}
             print(mode, model.backbone_name, learning_rate, "epoch", epoch,
                   "validation", value, flush=True)
-            if epoch - best_epoch >= args.patience:
+            complete = epoch - best_epoch >= args.patience or epoch == max_epochs
+            state = {"signature": signature, "epoch": epoch, "complete": complete,
+                     "model": model.state_dict(), "optimizer": optimizer.state_dict(),
+                     "rng": torch.get_rng_state(), "best_epoch": best_epoch,
+                     "best_loss": best_loss, "best_state": best_state, "curve": curve}
+            temporary = checkpoint.with_suffix(".tmp")
+            torch.save(state, temporary)
+            temporary.replace(checkpoint)
+            if complete:
                 break
         model.load_state_dict(best_state)
         return best_epoch, best_loss, curve
 
-    output = Path(args.output)
-    output.mkdir(parents=True, exist_ok=True)
     results = []
     predictions = []
     validation = []
@@ -242,9 +271,7 @@ def run(args):
     with open(output / "paired_contrasts.csv", "w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=list(contrasts[0]))
         w.writeheader(); w.writerows(contrasts)
-    with open(args.input, "rb") as source:
-        digest = hashlib.file_digest(source, "sha256").hexdigest()
-    protocol = {"input": str(args.input), "input_sha256": digest,
+    protocol = {"input": str(args.input), "input_sha256": input_digest,
                 "numpy_version": np.__version__, "torch_version": torch.__version__,
                 "pilot_users": args.pilot_users,
                 "max_epoch": args.max_epoch, "learning_rates": args.learning_rates,

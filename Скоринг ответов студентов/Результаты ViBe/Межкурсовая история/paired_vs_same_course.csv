@@ -1,0 +1,2 @@
+candidate,reference,baseline_logloss,candidate_logloss,delta_logloss,ci_low,ci_high,test_targets,test_students
+video_plus_safe_other_courses,video_same_course_only,0.36642534497444973,0.3656172334555801,-0.0008081115188695084,-0.0016733831084311836,-5.737762856925941e-05,35126,79

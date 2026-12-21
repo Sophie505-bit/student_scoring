@@ -1,0 +1,47 @@
+{
+  "source_sha256": "655d1378fe647759e9bb7595c38e00088ae7ea3a5b5e9887294e0dff5fca0eb1",
+  "split_seed": 42,
+  "split": {
+    "train": {
+      "targets": 86479,
+      "students": 235
+    },
+    "valid": {
+      "targets": 33613,
+      "students": 79
+    },
+    "test": {
+      "targets": 35126,
+      "students": 79
+    }
+  },
+  "features": [
+    "past_answer_count",
+    "past_correct_rate",
+    "video_steps",
+    "video_seconds",
+    "latest_video_gap",
+    "safe_prior_other_course_answers",
+    "safe_prior_other_course_correct_rate",
+    "safe_prior_other_courses",
+    "target_question_id",
+    "target_course_id"
+  ],
+  "cross_course_features_sha256": "2d44a62a81bae7e4093da20056f06b619b818cbd69b526afe071a61d8b06d57e",
+  "cross_course_time_rule": "latest possible other-course event < earliest possible target",
+  "feature_timing": "all past-answer features strictly before target; question and course known at target",
+  "validation_C": [
+    0.1,
+    1.0,
+    10.0
+  ],
+  "selected_C": 1.0,
+  "convergence": {
+    "success": true,
+    "message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+    "iterations": 478,
+    "gradient_inf": 0.49713857385084476
+  },
+  "numpy_version": "2.5.4",
+  "scipy_version": "1.18.1"
+}
